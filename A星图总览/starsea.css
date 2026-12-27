@@ -1,0 +1,1117 @@
+/* V3 · C 版基础上改：D 暖棕金 + 真实星球 + 慢速轨道舱 */
+:root{
+  --ink:#140f0a;--ink-2:#16110a;--ink-3:#17120b;
+  --paper:#f3ead8;--muted:#a99b83;--dim:#8a7d68;
+  --gold:#e0b15f;--gold-2:#c9963f;--gold-3:#8f6a2c;
+  --cyan:#e0b15f;--coral:#d24e2f;
+  --line:rgba(224,177,95,.22);--line-2:rgba(224,177,95,.4);
+}
+.stage{background:
+  radial-gradient(1100px 680px at 62% 40%,rgba(118,70,34,.3),transparent 64%),
+  radial-gradient(820px 480px at 12% 18%,rgba(224,177,95,.075),transparent 70%),
+  linear-gradient(180deg,#17110b 0%,#15100a 55%,#130f09 100%)!important}
+.cartouche{background:linear-gradient(152deg,rgba(23,17,11,.94),rgba(23,17,11,.72) 62%,rgba(22,17,11,.48))!important}
+.map-field{background:radial-gradient(60% 60% at 52% 44%,rgba(224,177,95,.035),transparent 70%)}
+.topbar{background:linear-gradient(180deg,rgba(22,17,11,.96),rgba(22,17,11,.82) 70%,rgba(22,17,11,0))}
+.brand-mark{width:34px;height:34px;object-fit:contain;filter:drop-shadow(0 0 12px rgba(224,177,95,.28))}
+
+/* 真实星球：替换 C 的 00–06 圆点 */
+.node{transform:translate(-50%,-37px)}
+.c-title{font-size:62px!important;letter-spacing:.04em!important}
+.dock-sub{display:none!important}
+.node .pin{width:74px;height:74px;background:transparent!important;border:0!important;box-shadow:none!important;overflow:visible;display:grid;place-items:center}
+.node .pin::before{inset:-7px;border-color:rgba(224,177,95,.36)}
+.node .pin::after{inset:0;border-color:rgba(224,177,95,.18)}
+.pin-planet{width:74px;height:74px;object-fit:contain;display:block;filter:drop-shadow(0 9px 22px rgba(0,0,0,.72)) drop-shadow(0 0 16px rgba(224,177,95,.12));transition:transform .45s cubic-bezier(.2,.8,.2,1);position:relative;z-index:2}
+.node .pin-no{position:absolute;right:-7px;bottom:-3px;z-index:5;width:25px;height:25px;border-radius:50%;display:grid;place-items:center;background:rgba(22,17,11,.94);border:1px solid rgba(224,177,95,.7);font-family:var(--mono);font-size:10px;font-weight:700;color:#f4e2b9;box-shadow:0 4px 12px rgba(0,0,0,.6);text-shadow:none}
+.node:hover .pin,.node:focus-visible .pin{transform:translateY(-5px);border-color:transparent!important;box-shadow:none!important}
+.node:hover .pin-planet,.node:focus-visible .pin-planet{transform:scale(1.1) rotate(-2deg);filter:drop-shadow(0 14px 28px rgba(0,0,0,.75)) drop-shadow(0 0 26px rgba(224,177,95,.35))}
+.node:hover .pin-planet{animation:none}
+.node[aria-pressed="true"] .pin{background:transparent!important;box-shadow:none!important;border:0!important}
+.node[aria-pressed="true"] .pin::before{opacity:1;border-color:rgba(255,238,196,.8);animation:spin 22s linear infinite}
+.node[aria-pressed="true"] .pin-planet{filter:drop-shadow(0 14px 30px rgba(0,0,0,.8)) drop-shadow(0 0 30px rgba(255,220,150,.46))}
+.node[aria-pressed="true"] .pin-no{background:var(--gold);color:#18120b;border-color:#fff1cf}
+.node.is-fog .pin{background:transparent!important;border:0!important;box-shadow:none!important}
+.node.is-fog .pin::before{border-style:dashed;border-color:rgba(224,177,95,.52)}
+.node.is-fog .pin::after{border-color:rgba(224,177,95,.24)}
+.node.is-fog .pin-no{color:#f4e2b9;border-color:rgba(224,177,95,.55)}
+.node.is-fog .pin-planet{opacity:.9;filter:drop-shadow(0 9px 22px rgba(0,0,0,.72)) saturate(.9)}
+.node.is-fog:hover .pin-planet,.node.is-fog:focus-visible .pin-planet,.node.is-fog[aria-pressed="true"] .pin-planet{opacity:1;filter:drop-shadow(0 14px 28px rgba(0,0,0,.75)) drop-shadow(0 0 26px rgba(224,177,95,.38))}
+.node:hover .node-fan img,.node:focus-visible .node-fan img{border-color:rgba(224,177,95,.55)}
+
+/* 日核：C 地图左下，补上第 -1 关 */
+.c-sun{position:absolute;left:46px;bottom:30px;z-index:6;display:flex;align-items:center;gap:11px;pointer-events:none}
+.c-sun img{width:92px;height:92px;object-fit:contain;filter:drop-shadow(0 0 30px rgba(224,140,70,.62)) drop-shadow(0 0 60px rgba(210,110,50,.28))}
+.c-sun span{display:flex;flex-direction:column;line-height:1.2}
+.c-sun i{font-family:var(--mono);font-size:6.5px;font-style:normal;letter-spacing:.14em;color:var(--gold)}
+.c-sun b{font-family:var(--serif);font-size:18px;letter-spacing:.1em;color:var(--paper);font-weight:900;margin-top:4px}
+.c-sun em{font-family:var(--mono);font-size:6px;font-style:normal;letter-spacing:.12em;color:var(--dim);margin-top:4px}
+
+/* ============ 轨道舱（慢速/可点/悬停暂停） ============ */
+.focus{position:fixed;inset:0;z-index:115;background:
+  radial-gradient(48% 60% at 30% 44%,rgba(224,150,80,.14),transparent 68%),
+  radial-gradient(40% 50% at 70% 72%,rgba(210,78,47,.07),transparent 70%),
+  linear-gradient(160deg,#16110b 0%,#15100a 54%,#070604 100%);
+  opacity:0;pointer-events:none;transition:opacity .35s;overflow:hidden}
+.focus.on{opacity:1;pointer-events:auto}
+.focus .fgrid{position:absolute;inset:0;background-image:linear-gradient(rgba(224,177,95,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(224,177,95,.035) 1px,transparent 1px);background-size:96px 96px;pointer-events:none}
+.focus .fclose{position:absolute;right:38px;top:28px;width:40px;height:40px;border:1px solid var(--line);background:rgba(22,17,11,.6);color:var(--gold);font-family:var(--mono);font-size:15px;z-index:40;cursor:pointer}
+.focus .fclose:hover{border-color:var(--gold);background:rgba(224,177,95,.1)}
+.focus .fk{position:absolute;left:58px;top:34px;font-family:var(--mono);font-size:8px;letter-spacing:.22em;color:var(--gold);z-index:20}
+.fstage{position:absolute;left:0;top:0;width:1040px;height:1080px;z-index:5}
+.fstage>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.f-planet{position:absolute;left:500px;top:250px;width:280px;height:auto;transform:translate(-50%,-50%);z-index:8;filter:drop-shadow(0 24px 70px rgba(0,0,0,.78)) drop-shadow(0 0 60px rgba(224,160,90,.14));pointer-events:none}
+.f-shadow{position:absolute;left:500px;top:406px;width:260px;height:40px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.68),transparent 68%);z-index:7;pointer-events:none}
+.f-name{position:absolute;left:500px;top:510px;transform:translateX(-50%);text-align:center;z-index:20;white-space:nowrap;pointer-events:none}
+.f-name b{display:block;font-family:var(--serif);font-size:40px;color:var(--paper);font-weight:900;letter-spacing:.08em;text-shadow:0 6px 30px rgba(0,0,0,.8)}
+.f-name span{display:block;font-family:var(--mono);font-size:8px;letter-spacing:.18em;color:var(--gold);margin-top:7px}
+.f-cover{position:absolute;left:500px;top:574px;width:148px;height:83px;transform:translateX(-50%);object-fit:cover;border:1px solid rgba(224,177,95,.4);box-shadow:0 16px 40px rgba(0,0,0,.6);z-index:20;pointer-events:none}
+.f-cover-ph{position:absolute;left:500px;top:574px;width:148px;height:83px;transform:translateX(-50%);border:1px dashed rgba(224,177,95,.35);display:grid;place-items:center;font-family:var(--mono);font-size:7px;letter-spacing:.14em;color:var(--gold);background:rgba(23,17,11,.65);z-index:20;pointer-events:none}
+.fSats{position:absolute;inset:0;z-index:14;pointer-events:none}
+.fsat{position:absolute;left:0;top:0;width:112px;pointer-events:auto;cursor:pointer;will-change:transform;user-select:none;-webkit-user-select:none}
+.fsat .fsc{background:rgba(23,17,11,.7);border:1px solid rgba(224,177,95,.28);padding:5px 5px 4px;box-shadow:0 14px 30px rgba(0,0,0,.55);transition:border-color .22s,box-shadow .22s,background .22s}
+.fsat img{width:100px;height:56px;object-fit:cover;display:block;border:1px solid rgba(224,177,95,.28);filter:saturate(.94) brightness(.94);transition:filter .22s,border-color .22s}
+.fsat .fc{font-family:var(--mono);font-size:6px;color:var(--gold);letter-spacing:.08em;margin-top:5px;line-height:1.2}
+.fsat .ft{font-family:var(--sans);font-size:9px;color:#d9cbb2;margin-top:2px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fsat:hover .fsc,.fsat.active .fsc{border-color:var(--gold);background:rgba(24,18,11,.92);box-shadow:0 18px 38px rgba(0,0,0,.62),0 0 26px rgba(224,177,95,.16)}
+.fsat:hover img,.fsat.active img{border-color:var(--gold);filter:saturate(1) brightness(1.02)}
+.fsat:hover .ft,.fsat.active .ft{color:#fff3dc}
+.fsat.ghost img{display:none}
+.fsat.ghost .fsc{width:100px;height:56px;display:grid;place-items:center;border:1px dashed rgba(224,177,95,.38);background:rgba(23,17,11,.76);font-family:var(--mono);font-size:6px;letter-spacing:.14em;color:var(--gold);text-align:center;padding:6px}
+.fsat.ghost .fc{margin-top:5px}
+.fpanel{position:absolute;right:52px;top:96px;width:760px;z-index:22}
+.fpanel .pk{font-family:var(--mono);font-size:8px;letter-spacing:.22em;color:var(--gold);display:flex;align-items:center;gap:9px}
+.fpanel .pk:before{content:"";width:26px;height:1px;background:var(--gold)}
+.fpanel h2{font-family:var(--serif);font-size:68px;line-height:1.1;margin:20px 0 0;font-weight:900;color:var(--paper)}
+.fpanel h2 em{font-style:normal;color:var(--gold)}
+.fpanel .fm{font-family:var(--mono);font-size:8px;letter-spacing:.13em;color:var(--dim);margin-top:14px}
+.fpanel .fd{font-size:13px;line-height:1.95;color:#b9aa92;margin-top:16px;max-width:650px}
+.fpanel .fl{font-family:var(--mono);font-size:8px;letter-spacing:.16em;color:var(--gold);margin:26px 0 8px;display:flex;align-items:center;gap:8px}
+.fpanel .fl:after{content:"";height:1px;flex:1;background:var(--line)}
+.flist{display:grid;grid-template-columns:1fr 1fr;gap:0 26px}
+.flist .fi{display:flex;gap:9px;padding:8px 0;border-bottom:1px solid rgba(224,177,95,.12);font-size:11.5px;color:#d0c1aa;align-items:baseline;cursor:pointer}
+.flist .fi b{font-family:var(--mono);font-size:7px;color:var(--gold);flex:none;letter-spacing:.04em}
+.flist .fi span{flex:1;min-width:0;line-height:1.45}
+.flist .fi:hover span,.flist .fi.active span{color:#fff3dc}
+.flist .fi:hover b,.flist .fi.active b{color:#ffe6ae}
+.fbtn{display:flex;gap:10px;margin-top:24px}
+.fbtn .btn{height:40px;font-size:11.5px}
+.fnote{font-family:var(--mono);font-size:6.5px;letter-spacing:.1em;color:var(--dim);margin-top:16px;line-height:1.9}
+.fsat-hint{position:absolute;left:500px;top:680px;transform:translateX(-50%);font-family:var(--mono);font-size:6.5px;letter-spacing:.13em;color:rgba(224,177,95,.6);white-space:nowrap;z-index:20;pointer-events:none}
+body.shot .focus{transition:none}
+
+@media (prefers-reduced-motion: reduce){
+  .pin-planet,.node,.route-flow,.route-fog,.route-glow{animation:none!important}
+}
+
+/* ============ V4：悬停环绕 + 底栏预览（无全屏弹层） ============ */
+.node-fan{display:none!important}
+.node{transition:opacity .3s ease,filter .3s ease}
+#nodes:has(.node:hover) .node:not(:hover),
+#nodes:has(.node.shot-hover) .node:not(.shot-hover){opacity:.48;filter:saturate(.72)}
+.node .sat-ring{
+  position:absolute;left:50%;top:37px;width:0;height:0;z-index:-1;
+  opacity:0;pointer-events:none;transition:opacity .28s ease;
+  animation:satSpin 58s linear infinite;animation-play-state:paused;
+}
+.node:hover .sat-ring,.node:focus-visible .sat-ring,.node.shot-hover .sat-ring{opacity:1;animation-play-state:running}
+.node .sat-ring.is-paused{animation-play-state:paused!important}
+.node .sat-item{
+  position:absolute;left:0;top:0;width:50px;height:28px;margin:-14px 0 0 -25px;padding:0;
+  border:1px solid rgba(224,177,95,.55);background:rgba(23,17,11,.92);overflow:hidden;
+  box-shadow:0 8px 18px rgba(0,0,0,.55);cursor:pointer;pointer-events:auto;
+  transform:rotate(var(--a)) translateX(112px);transform-origin:50% 50%;
+  transition:border-color .2s,box-shadow .2s,filter .2s;
+}
+.node .sat-item img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.92) brightness(.92);transition:filter .2s,transform .3s}
+.node .sat-item:hover{border-color:#fff0cc;box-shadow:0 10px 22px rgba(0,0,0,.65),0 0 20px rgba(224,177,95,.35);z-index:20}
+.node .sat-item:hover img{filter:saturate(1) brightness(1.06);transform:scale(1.08)}
+.node .sat-item.ghost{background:rgba(23,17,11,.82);border-style:dashed;display:grid;place-items:center;font-family:var(--mono);font-size:5.5px;letter-spacing:.04em;color:var(--gold);cursor:pointer}
+.node .sat-ring .sat-item:nth-child(1){--a:0deg}
+@keyframes satSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+
+/* 点击星球 → 底栏亮一下，再滚到底栏 */
+body.shot .node,body.shot .cartouche{opacity:1!important;animation:none!important}
+body.shot #nodes:has(.node.shot-hover) .node:not(.shot-hover){opacity:.48!important}
+#dock.flash{animation:dockFlash .9s ease}
+@keyframes dockFlash{
+  0%{box-shadow:inset 0 0 0 1px rgba(224,177,95,0),inset 0 0 80px rgba(224,177,95,0)}
+  32%{box-shadow:inset 0 0 0 1px rgba(224,177,95,.55),inset 0 0 110px rgba(224,177,95,.14)}
+  100%{box-shadow:inset 0 0 0 1px rgba(224,177,95,0),inset 0 0 80px rgba(224,177,95,0)}
+}
+@media (prefers-reduced-motion: reduce){
+  .node .sat-ring{animation:none!important}
+  #dock.flash{animation:none!important}
+}
+
+/* ============ V5：卫星落位 / 原位铺满 / 8 动效 ============ */
+/* ⑧ 玻璃停靠栏 */
+#dock{background:linear-gradient(180deg,rgba(22,17,11,.82),rgba(22,17,10,.94))!important;backdrop-filter:blur(18px) saturate(1.08);-webkit-backdrop-filter:blur(18px) saturate(1.08);border-top:1px solid rgba(224,177,95,.22)}
+
+/* ② 卡片追光：给卡面一个跟鼠标的暖光 */
+.card,.sat-item,.ov-thumb,.v-cover-wrap{position:relative}
+.card::after,.sat-item::after,.ov-thumb::after,.v-cover-wrap::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:6;
+  background:radial-gradient(240px circle at var(--gx,50%) var(--gy,50%),rgba(255,226,170,.17),transparent 62%);
+  opacity:0;transition:opacity .22s;mix-blend-mode:screen;
+}
+.card:hover::after,.sat-item:hover::after,.ov-thumb:hover::after,.v-cover-wrap:hover::after{opacity:1}
+
+/* ④ 原位展开 */
+.viewer{
+  position:fixed;inset:0;z-index:140;overflow:auto;background:#140f0a;color:var(--paper);
+  opacity:0;pointer-events:none;transition:opacity .28s;
+}
+.viewer.on{opacity:1;pointer-events:auto}
+.v-bg{position:absolute;inset:-6%;background-size:cover;background-position:center;filter:blur(54px) saturate(.85);opacity:.22;transform:scale(1.08);z-index:0;transition:background-image .4s}
+.viewer::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:
+  linear-gradient(180deg,rgba(22,17,11,.8),rgba(22,17,11,.56) 38%,rgba(22,17,10,.94) 82%,#070604 100%),
+  radial-gradient(70% 60% at 20% 30%,rgba(224,150,80,.12),transparent 70%)}
+.v-grain{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.055;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+.v-inner{position:relative;z-index:3;min-height:100vh;padding:26px 52px 22px;display:flex;flex-direction:column}
+.v-top{display:flex;align-items:center;justify-content:space-between;gap:20px;flex:none}
+.v-brand{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:7px;letter-spacing:.18em;color:var(--dim)}
+.v-brand .v-mark{font-family:var(--serif);font-size:14px;letter-spacing:.1em;color:var(--gold);border:1px solid rgba(224,177,95,.4);padding:4px 7px;border-radius:3px}
+.v-brand span:nth-child(2){color:#d9cbb2;letter-spacing:.12em}
+.v-brand i{font-style:normal;color:var(--dim);border-left:1px solid rgba(224,177,95,.2);padding-left:10px}
+.v-actions{display:flex;align-items:center;gap:8px}
+.v-mini{height:36px;padding:0 13px;border:1px solid rgba(224,177,95,.28);background:rgba(23,17,11,.6);color:var(--gold);font-family:var(--mono);font-size:7px;letter-spacing:.14em;cursor:pointer;transition:.22s}
+.v-mini:hover{border-color:var(--gold);background:rgba(224,177,95,.1)}
+.v-mini span{font-size:10px;margin-left:4px}
+.v-close{width:40px;height:40px;border:1px solid rgba(224,177,95,.28);background:rgba(23,17,11,.6);color:var(--gold);font-family:var(--mono);font-size:16px;cursor:pointer;transition:.22s}
+.v-close:hover{border-color:var(--gold);background:rgba(224,177,95,.1);transform:rotate(90deg)}
+
+.v-main{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:52px;align-items:center;flex:1;padding:22px 0 14px;min-height:0}
+.v-visual{min-width:0;position:relative}
+.v-cover-wrap{width:100%;aspect-ratio:16/9;border:1px solid rgba(224,177,95,.36);overflow:hidden;background:#14100a;box-shadow:0 30px 80px rgba(0,0,0,.7),0 0 80px rgba(224,150,80,.08)}
+.v-cover{width:100%;height:100%;object-fit:cover;display:block;animation:vCover 1.2s ease both}
+.v-cover-wrap::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(180deg,rgba(22,17,10,.05),rgba(22,17,10,.2) 60%,rgba(22,17,10,.72));}
+.v-code{position:absolute;left:16px;top:14px;z-index:7;font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:#fff3d9;background:rgba(22,17,11,.72);border:1px solid rgba(224,177,95,.3);padding:4px 8px}
+.v-vtag{position:absolute;right:16px;top:14px;z-index:7;font-family:var(--mono);font-size:7px;letter-spacing:.14em;color:var(--gold);background:rgba(22,17,11,.68);border:1px solid rgba(224,177,95,.26);padding:4px 8px}
+.v-shine{position:absolute;inset:0;z-index:4;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,235,190,.14) 48%,transparent 60%);transform:translateX(-120%);animation:vShine 1.7s .35s ease both}
+.v-cover-fallback{display:none;width:100%;aspect-ratio:16/9;border:1px dashed rgba(224,177,95,.38);place-items:center;font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:var(--gold);background:rgba(23,17,11,.7)}
+.v-visual-meta{display:flex;justify-content:space-between;gap:12px;font-family:var(--mono);font-size:10px;letter-spacing:.13em;color:var(--dim);margin-top:10px}
+.v-visual-meta span:first-child{color:var(--gold)}
+
+.v-info{min-width:0}
+.v-kicker{display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:8px;letter-spacing:.16em;color:var(--gold)}
+.v-kicker:before{content:"";width:24px;height:1px;background:var(--gold);opacity:.7}
+.v-kicker i{font-style:normal;color:var(--dim);border-left:1px solid rgba(224,177,95,.24);padding-left:9px}
+.v-info h2{font-family:var(--serif);font-size:clamp(38px,3.6vw,64px);line-height:1.08;font-weight:900;color:var(--paper);letter-spacing:.03em;margin:18px 0 0;animation:vUp .7s .08s both}
+.v-meta{font-family:var(--mono);font-size:8px;letter-spacing:.12em;color:var(--dim);margin-top:14px}
+.v-sub{font-family:var(--mono);font-size:7px;letter-spacing:.16em;color:var(--gold);margin:26px 0 8px;display:flex;align-items:center;gap:8px}
+.v-sub:after{content:"";height:1px;flex:1;background:rgba(224,177,95,.18)}
+.v-subs{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}
+.v-sub-item{display:flex;align-items:baseline;gap:8px;padding:8px 0;border-bottom:1px solid rgba(224,177,95,.11);font-size:11px;color:#d9cbb2;animation:vUp .55s both;animation-delay:calc(.16s + var(--i,0) * .035s)}
+.v-sub-item b{font-family:var(--mono);font-size:7px;color:var(--gold);flex:none;letter-spacing:.02em}
+.v-sub-item span{flex:1;min-width:0;line-height:1.45}
+.v-sub-item em{font-style:normal;font-family:var(--mono);font-size:6px;color:var(--dim);flex:none}
+.v-btns{display:flex;gap:10px;margin-top:22px}
+.v-btns .btn{height:40px;font-size:11px}
+.v-note{font-family:var(--mono);font-size:6.5px;letter-spacing:.08em;color:var(--dim);line-height:1.9;margin-top:14px}
+
+/* ⑥ 本关总览 + ⑦ 透视轮播 */
+.v-ov-head{display:flex;align-items:baseline;gap:12px;flex:none;margin-top:4px;padding-top:12px;border-top:1px solid rgba(224,177,95,.16)}
+.v-ov-title{font-family:var(--serif);font-size:16px;letter-spacing:.08em;color:var(--paper);font-weight:700}
+.v-ov-sub{font-family:var(--mono);font-size:7px;letter-spacing:.1em;color:var(--dim)}
+.v-ov-hint{margin-left:auto;font-family:var(--mono);font-size:6.5px;letter-spacing:.1em;color:var(--gold);opacity:.75}
+.v-ov{position:relative;flex:none;height:190px;margin-top:2px;overflow:hidden}
+.ov-track{display:flex;gap:14px;height:100%;align-items:center;overflow-x:auto;overflow-y:hidden;padding:10px 6px 16px;perspective:1000px;transform-style:preserve-3d;scroll-behavior:smooth}
+.ov-track::-webkit-scrollbar{height:4px}
+.ov-track::-webkit-scrollbar-thumb{background:rgba(224,177,95,.25)}
+.ov-thumb{flex:none;width:184px;border:0;padding:0;background:transparent;text-align:left;cursor:pointer;color:var(--paper);transform:rotateY(-13deg) translateZ(-8px);transition:transform .38s cubic-bezier(.22,.8,.2,1),filter .3s;transform-origin:50% 60%;filter:saturate(.85) brightness(.85);animation:vUp .55s both;animation-delay:calc(.1s + var(--i,0) * .045s)}
+.ov-thumb:hover{transform:rotateY(-4deg) translateZ(10px) translateY(-4px);filter:saturate(1) brightness(1.02)}
+.ov-thumb.active{transform:rotateY(0deg) translateZ(22px) translateY(-5px) scale(1.04);filter:saturate(1.05) brightness(1.05)}
+.ov-img{display:block;width:100%;aspect-ratio:16/9;border:1px solid rgba(224,177,95,.3);overflow:hidden;background:#14100a;box-shadow:0 12px 28px rgba(0,0,0,.55);position:relative}
+.ov-thumb.active .ov-img{border-color:var(--gold);box-shadow:0 16px 34px rgba(0,0,0,.65),0 0 0 1px rgba(224,177,95,.3),0 0 30px rgba(224,177,95,.16)}
+.ov-img img{width:100%;height:100%;object-fit:cover;display:block}
+.ov-ghost{display:grid;place-items:center;width:100%;height:100%;font-family:var(--mono);font-size:6px;letter-spacing:.12em;color:var(--gold);border:1px dashed rgba(224,177,95,.35)}
+.ov-code{display:block;font-family:var(--mono);font-size:6.5px;letter-spacing:.1em;color:var(--gold);margin-top:6px}
+.ov-title{display:block;font-family:var(--sans);font-size:10px;color:#d9cbb2;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ov-thumb.active .ov-title{color:#fff3dc}
+/* ① 流体高亮：当前项下面一条流动的金线 */
+.ov-thumb.active .ov-code{position:relative}
+.ov-thumb.active .ov-code:after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);background-size:200% 100%;animation:fluid 2.2s linear infinite}
+
+/* 点击落位：底栏卡先隐藏，卫星克隆飞入，落完再亮 */
+#dock.is-landing .card{opacity:0!important;animation:none!important;transform:none!important}
+.node.is-landing .sat-ring{opacity:0!important}
+.fly-card{position:fixed;z-index:136;pointer-events:none;overflow:hidden;border:1px solid rgba(224,177,95,.65);background:rgba(23,17,11,.95);box-shadow:0 18px 40px rgba(0,0,0,.7),0 0 24px rgba(224,177,95,.2);will-change:left,top,width,height;display:grid;place-items:center;font-family:var(--mono);font-size:6px;color:var(--gold)}
+.fly-card img{width:100%;height:100%;object-fit:cover;display:block}
+.fly-card span{font-size:6px;letter-spacing:.06em}
+#dock.just-landed{box-shadow:inset 0 0 0 1px rgba(224,177,95,.2),inset 0 0 90px rgba(224,177,95,.06)}
+
+body.viewer-open{overflow:hidden}
+body.shot .viewer{transition:none}
+body.shot .v-sub-item,body.shot .ov-thumb{opacity:1!important;animation:none!important;transform:none!important}
+body.shot .ov-thumb.active{transform:scale(1.03)!important}
+
+@keyframes vCover{from{transform:scale(1.07);filter:saturate(.8) brightness(.78)}to{transform:scale(1);filter:saturate(1) brightness(1)}}
+@keyframes vShine{to{transform:translateX(130%)}}
+@keyframes vUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fluid{0%{background-position:200% 0}100%{background-position:-200% 0}}
+@media (prefers-reduced-motion: reduce){
+  .v-cover,.v-info h2,.v-sub-item,.ov-thumb,.v-shine{animation:none!important}
+  .ov-thumb,.ov-thumb:hover,.ov-thumb.active{transform:none!important}
+  .fly-card{display:none!important}
+}
+
+/* ============ V6：星云 + 星辰大海 ============ */
+.stage{background:#070604!important}
+.nebula-bg{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:#070604}
+.neb-main{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;object-position:center 42%;
+  filter:saturate(1.1) contrast(1.06) brightness(.76);
+  animation:nebDrift 52s ease-in-out infinite alternate;will-change:transform}
+.neb-sub{position:absolute;right:-12%;top:4%;width:54%;height:auto;opacity:.32;mix-blend-mode:screen;
+  filter:saturate(1.2) blur(.6px);animation:nebDrift2 68s ease-in-out infinite alternate;pointer-events:none}
+.neb-veil{position:absolute;inset:0;background:
+  linear-gradient(180deg,rgba(7,5,3,.58),rgba(7,5,3,.28) 36%,rgba(7,5,3,.66) 86%,#070604 100%),
+  radial-gradient(72% 76% at 44% 48%,rgba(7,5,3,.06),rgba(7,5,3,.62) 100%)}
+.stage>.cartouche{background:linear-gradient(152deg,rgba(23,17,11,.94),rgba(22,17,11,.72) 62%,rgba(22,17,11,.5))!important}
+/* 原 C 等高线/山体隐藏，只留星图网格、星点、航线 */
+#terrainD,#terrainM{display:none!important}
+.t-label{fill:rgba(246,214,158,.62)!important;text-shadow:0 0 22px rgba(224,177,95,.2)}
+.t-sub{fill:rgba(246,214,158,.34)!important}
+.fog-title{color:rgba(255,238,200,.94)!important;text-shadow:0 0 34px rgba(224,177,95,.4)!important}
+.fog-kicker{color:rgba(240,200,140,.72)!important}
+.fog-note{color:rgba(210,180,140,.62)!important}
+.fog-veil{background:linear-gradient(90deg,transparent 0%,rgba(22,17,11,.38) 32%,rgba(22,17,11,.7) 72%,rgba(22,17,10,.86) 100%)!important}
+.stage .map-field{background:none!important}
+/* 星云上再补一点星尘，让画面有“星辰大海” */
+.stage .torch{background:radial-gradient(620px circle at var(--mx,62%) var(--my,40%),rgba(255,228,180,.13),transparent 62%)!important}
+.node{opacity:1!important;animation:none!important}
+#dock .card{opacity:1!important;animation:none!important;transform:none!important}
+@keyframes nebDrift{0%{transform:scale(1.02) translate3d(-.6%,0,0)}100%{transform:scale(1.06) translate3d(.8%,-.8%,0)}}
+@keyframes nebDrift2{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(-2%,1.5%,0) scale(1.05)}}
+@media (prefers-reduced-motion: reduce){.neb-main,.neb-sub{animation:none!important}}
+body.shot .neb-main,body.shot .neb-sub{animation:none!important}
+
+/* ============ V7：行星悬停放大 / 土星尺寸 / 理想太阳 / 黑洞 / 预览与落位分离 ============ */
+/* 行星尺寸：土星最大；木星次之；不再一刀切 74px */
+.node{--pin:74px;--orb:112px;transform:translate(-50%,calc(var(--pin) / -2))!important}
+.node[data-id="ch0"]{--pin:80px;--orb:112px}
+.node[data-id="ch1"]{--pin:56px;--orb:96px}
+.node[data-id="ch2"]{--pin:66px;--orb:108px}
+.node[data-id="ch3"]{--pin:98px;--orb:128px}
+.node[data-id="ch4"]{--pin:132px;--orb:154px}
+.node[data-id="ch5"]{--pin:68px;--orb:112px}
+.node[data-id="ch6"]{--pin:70px;--orb:116px}
+.node .pin{width:var(--pin)!important;height:var(--pin)!important}
+.node .pin-planet{width:var(--pin)!important;height:var(--pin)!important;transition:transform .38s cubic-bezier(.2,.9,.3,1.38),filter .3s!important}
+.node .sat-ring{top:calc(var(--pin) / 2)!important;animation-duration:74s!important}
+.node .sat-item{transform:rotate(var(--a)) translateX(var(--orb))!important}
+/* 悬停：行星突然变大；轨道卡片缓慢绕行 */
+.node:hover .pin-planet,.node:focus-visible .pin-planet{transform:scale(1.42) rotate(-1.5deg)!important;filter:drop-shadow(0 16px 32px rgba(0,0,0,.8)) drop-shadow(0 0 34px rgba(255,220,160,.55))!important}
+.node:hover .pin::before,.node:focus-visible .pin::before{border-color:rgba(255,238,200,.85);opacity:1;transition:opacity .3s,border-color .3s}
+.node:hover .pin-no{background:rgba(255,238,200,.96);color:#18120b}
+/* 落位后轨道收束，不再和底栏实卡重复 */
+.node.is-landed .sat-ring{opacity:0!important;animation-play-state:paused!important}
+
+/* 底栏预览态：只有标题/编号/槽位，没有封面；点击才由卫星落位填充 */
+#dock.is-preview .card{border-style:dashed;background:rgba(22,17,11,.46)!important}
+#dock.is-preview .card .card-cover{background:
+  repeating-linear-gradient(135deg,rgba(224,177,95,.045) 0 3px,transparent 3px 9px),
+  radial-gradient(80% 80% at 50% 40%,rgba(224,177,95,.08),transparent 70%)!important;
+  border:1px dashed rgba(224,177,95,.3)}
+#dock.is-preview .card .card-cover img{opacity:.05!important;filter:grayscale(1) brightness(.6)!important}
+#dock.is-preview .card .card-cover::after{content:"SLOT / 待落位";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;font-family:var(--mono);font-size:6px;letter-spacing:.18em;color:rgba(224,177,95,.74);border:1px solid rgba(224,177,95,.22);padding:3px 7px;background:rgba(22,17,11,.55);pointer-events:none}
+#dock.is-preview .card .card-title{color:#f2e8d5}
+#dock.is-preview .card .card-meta{opacity:.8}
+#dock.is-preview .card .card-hover{display:none}
+#dock.is-preview .card:hover{transform:none!important}
+
+/* 理想太阳：不直接用 NASA 实拍，做成金色理想日核 + 星环 */
+.c-sun{left:40px!important;bottom:22px!important;gap:12px!important;align-items:center}
+.c-sun .sun-orb{position:relative;width:104px;height:104px;flex:none;display:grid;place-items:center}
+.sun-halo{position:absolute;inset:-38px;border-radius:50%;background:radial-gradient(circle,rgba(255,216,150,.36),rgba(255,160,80,.16) 42%,transparent 70%);filter:blur(7px);animation:sunBreath 7s ease-in-out infinite alternate}
+.sun-core{position:relative;width:92px;height:92px;border-radius:50%;z-index:2;
+  background:
+    radial-gradient(circle at 34% 30%,#fffceb 0%,#fff0b8 14%,#ffd06a 34%,#ff9f3e 58%,#e76a26 78%,#8f2e12 100%);
+  box-shadow:0 0 28px rgba(255,186,100,.8),0 0 74px rgba(240,130,50,.48),inset -7px -9px 20px rgba(110,28,10,.35),inset 5px 5px 14px rgba(255,246,205,.45);
+  overflow:hidden}
+.sun-core::before{content:"";position:absolute;inset:0;border-radius:50%;background:
+  repeating-radial-gradient(circle at 42% 38%,rgba(255,240,190,.16) 0 2px,transparent 2px 7px),
+  conic-gradient(from 20deg,rgba(255,240,190,.2),transparent 28%,rgba(200,80,30,.16) 52%,transparent 72%,rgba(255,230,170,.18));
+  mix-blend-mode:screen;opacity:.75;animation:sunTurn 46s linear infinite}
+.sun-core::after{content:"";position:absolute;left:24%;top:20%;width:34%;height:28%;border-radius:50%;background:radial-gradient(circle,rgba(255,255,240,.85),transparent 72%);filter:blur(3px)}
+.sun-rings{position:absolute;left:-36px;top:-36px;width:176px;height:176px;z-index:4;pointer-events:none;transform-origin:50% 50%;animation:sunRing 42s linear infinite}
+.sun-spark{position:absolute;border-radius:50%;background:#fff6da;box-shadow:0 0 8px rgba(255,236,190,.9);z-index:5;animation:spark 4.8s ease-in-out infinite alternate}
+.sun-spark.s1{width:4px;height:4px;left:12px;top:26px}
+.sun-spark.s2{width:3px;height:3px;right:8px;top:38px;animation-delay:1.2s}
+.sun-spark.s3{width:2.5px;height:2.5px;right:25px;bottom:17px;animation-delay:2.2s}
+.c-sun .sun-copy{display:flex;flex-direction:column;line-height:1.2}
+.sun-copy i{font-family:var(--mono);font-size:6.5px;font-style:normal;letter-spacing:.14em;color:var(--gold)}
+.sun-copy b{font-family:var(--serif);font-size:18px;letter-spacing:.1em;color:var(--paper);font-weight:900;margin-top:4px}
+.sun-copy em{font-family:var(--mono);font-size:6px;font-style:normal;letter-spacing:.12em;color:var(--dim);margin-top:4px}
+
+/* 右上角：现实 / 黑洞（不是关卡，是星途大海之后的未知去向） */
+.compass{display:none!important}
+.black-hole{position:fixed;right:34px;top:70px;z-index:60;display:flex;flex-direction:column;align-items:center;gap:7px;pointer-events:none;width:190px}
+.bh-stage{position:relative;width:118px;height:118px;display:grid;place-items:center}
+.bh-glow{position:absolute;inset:-26px;border-radius:50%;background:radial-gradient(circle,rgba(255,170,90,.26),rgba(200,80,35,.12) 45%,transparent 70%);filter:blur(11px);animation:bhBreath 8s ease-in-out infinite alternate}
+.bh-disk{position:absolute;width:150px;height:42px;border-radius:50%;z-index:2;opacity:.94;
+  background:conic-gradient(from 0deg,#ffe3b0,#ff9f4c 18%,#a83a1c 34%,#ffd08a 52%,#ff9a45 68%,#b03e1d 84%,#ffe3b0);
+  filter:blur(1.1px) saturate(1.25);transform:rotate(-18deg);box-shadow:0 0 26px rgba(255,170,90,.5);
+  animation:bhSpin 30s linear infinite}
+.bh-disk::after{content:"";position:absolute;inset:11px 16px;border-radius:50%;background:#130f09;filter:blur(2px)}
+.bh-ring{position:absolute;width:82px;height:82px;border-radius:50%;z-index:4;border:2px solid rgba(255,226,175,.92);box-shadow:0 0 16px rgba(255,200,130,.8),0 0 42px rgba(255,160,80,.5),inset 0 0 16px rgba(255,190,110,.4);animation:bhRing 12s ease-in-out infinite alternate}
+.bh-core{position:absolute;width:64px;height:64px;border-radius:50%;z-index:5;background:radial-gradient(circle at 50% 50%,#000 58%,#050403 78%,#18120b 100%);box-shadow:0 0 20px rgba(255,170,90,.42),inset 0 0 22px #000}
+.bh-lens{position:absolute;width:100px;height:100px;border-radius:50%;z-index:3;border:1px solid rgba(255,214,150,.35);transform:rotate(-18deg) scaleY(.64);filter:blur(.4px)}
+.bh-copy{display:flex;flex-direction:column;align-items:center;text-align:center;line-height:1.25}
+.bh-copy span{font-family:var(--mono);font-size:5.8px;letter-spacing:.16em;color:rgba(240,200,140,.72)}
+.bh-copy b{font-family:var(--serif);font-size:22px;letter-spacing:.16em;color:var(--paper);font-weight:900;margin-top:3px;text-shadow:0 0 22px rgba(255,190,110,.35)}
+.bh-copy i{font-family:var(--sans);font-size:9px;font-style:normal;letter-spacing:.06em;color:#b7a58d;margin-top:3px}
+
+@keyframes sunTurn{to{transform:rotate(360deg)}}
+@keyframes sunRing{0%{transform:rotate(0deg) scale(1)}100%{transform:rotate(360deg) scale(1.03)}}
+@keyframes sunBreath{0%{opacity:.72;transform:scale(.96)}100%{opacity:1;transform:scale(1.04)}}
+@keyframes spark{0%{opacity:.35;transform:scale(.7)}100%{opacity:1;transform:scale(1.25)}}
+@keyframes bhSpin{0%{transform:rotate(-18deg) scaleX(1)}50%{transform:rotate(-18deg) scaleX(1.04)}100%{transform:rotate(-18deg) scaleX(1)}}
+@keyframes bhBreath{0%{opacity:.7;transform:scale(.95)}100%{opacity:1;transform:scale(1.06)}}
+@keyframes bhRing{0%{opacity:.72;box-shadow:0 0 14px rgba(255,200,130,.65),0 0 34px rgba(255,160,80,.38),inset 0 0 16px rgba(255,190,110,.35)}100%{opacity:1;box-shadow:0 0 22px rgba(255,220,170,.95),0 0 56px rgba(255,170,90,.55),inset 0 0 20px rgba(255,190,110,.5)}}
+@media (prefers-reduced-motion: reduce){
+  .sun-halo,.sun-core::before,.sun-rings,.sun-spark,.bh-glow,.bh-disk,.bh-ring{animation:none!important}
+  .node:hover .pin-planet,.node:focus-visible .pin-planet{transition:none!important}
+}
+body.shot .sun-halo,body.shot .sun-core::before,body.shot .sun-rings,body.shot .sun-spark,body.shot .bh-glow,body.shot .bh-disk,body.shot .bh-ring{animation:none!important}
+
+/* ============ V8：整页程序化星图（无框 / 全屏 / WebGL 动态） ============ */
+html,body{background:#030304!important}
+body{overflow-x:hidden}
+#cosmos{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;display:block;pointer-events:none}
+.cosmos-veil{position:fixed;inset:0;z-index:1;pointer-events:none;background:
+  radial-gradient(90% 74% at 46% 40%,rgba(3,3,4,0) 0%,rgba(3,3,4,.08) 58%,rgba(3,3,4,.42) 100%),
+  linear-gradient(180deg,rgba(3,3,4,.36) 0%,rgba(3,3,4,.08) 22%,rgba(3,3,4,.04) 50%,rgba(3,3,4,.28) 100%)}
+.shell{position:relative;z-index:2}
+/* 去边界：地图/舞台/顶栏/关于全部通透，星图铺满整页 */
+.stage{background:transparent!important;isolation:auto}
+.map-field{background:transparent!important}
+.map-frame,.fog-veil,.mist,.map-frame *{display:none!important}
+.chart{filter:drop-shadow(0 0 18px rgba(0,0,0,.25))}
+.topbar{background:linear-gradient(180deg,rgba(4,4,4,.62),rgba(4,4,4,.18) 60%,transparent)!important;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid rgba(224,177,95,.08)}
+.about,.about-inner{background:transparent!important}
+.about{position:relative;z-index:2}
+.about-grid,.about-foot{background:transparent!important}
+.cartouche{background:linear-gradient(152deg,rgba(7,6,5,.58),rgba(7,6,5,.28) 62%,rgba(7,6,5,.14))!important;
+  border-color:rgba(240,206,150,.13)!important;box-shadow:0 20px 70px rgba(0,0,0,.34)!important;
+  backdrop-filter:blur(18px) saturate(1.1);-webkit-backdrop-filter:blur(18px) saturate(1.1)}
+.cartouche::after{display:none!important}
+.cartouche::before{width:44px;background:linear-gradient(90deg,rgba(255,236,196,.85),transparent)!important}
+.dock{background:linear-gradient(180deg,rgba(22,17,11,.5),rgba(6,5,4,.82))!important;border-top:1px solid rgba(224,177,95,.14)!important;backdrop-filter:blur(22px) saturate(1.12)!important;-webkit-backdrop-filter:blur(22px) saturate(1.12)!important}
+.c-sun,.black-hole{filter:drop-shadow(0 10px 30px rgba(0,0,0,.45))}
+.fog-label{filter:drop-shadow(0 4px 22px rgba(0,0,0,.6))}
+.map-legend,.coords,.map-top,.map-help{text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.stage:before,.stage:after{display:none!important}
+/* 无 WebGL 兜底：CSS 深空 */
+body.no-webgl{background:
+  radial-gradient(70% 62% at 68% 38%,rgba(27,20,13,.38),transparent 64%),
+  radial-gradient(52% 46% at 20% 62%,rgba(26,19,12,.34),transparent 68%),
+  radial-gradient(40% 40% at 84% 74%,rgba(110,42,26,.28),transparent 70%),
+  #040404!important}
+body.no-webgl #cosmos{display:none}
+@media (max-width: 1500px){.black-hole{right:18px;top:74px;transform:scale(.88);transform-origin:top right}}
+@media (max-width: 1100px){.black-hole{transform:scale(.72)}}
+@media (prefers-reduced-motion: reduce){.topbar,.dock,.cartouche{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
+
+/* ============ V9：极简清理 + 现实终章 ============ */
+/* 删装饰小字 / 旧框 / 重复说明 */
+.coords,.map-legend,.map-help,.map-top,.t-sub,.fog-kicker,.fog-note,.c-top,.rail-bar,.dock-kicker,
+.brand-text i,.brand-prod i,.topnav a[href="#about"],.about-grid,.sun-copy em{display:none!important}
+.top-status{font-size:10.5px!important;letter-spacing:.04em}
+.brand-text b{font-size:16px!important}
+.brand-prod b{font-size:15px!important}
+.topnav a,.topnav button{font-size:12px!important}
+.topbar{height:64px}
+
+/* 标题区：只留标题/副题/两句说明/数据/按钮 */
+.cartouche{left:44px!important;top:94px!important;width:448px!important;padding:20px 22px 16px!important}
+.c-title-row{margin:0 0 10px!important;align-items:center!important}
+.c-title{font-size:60px!important}
+.c-sub{font-size:13px!important;letter-spacing:.07em!important}
+.c-lead{font-size:13.5px!important;line-height:1.8!important;color:#d9cbb2!important;margin:12px 0 14px!important}
+.c-lead b{color:#ffe6ae!important}
+.c-stat b{font-size:25px!important}
+.c-stat span{font-size:10.5px!important;color:#c4b49c!important;letter-spacing:.03em!important}
+
+/* 星图地名：中文大字保留，英文小字删除 */
+.t-label{font-size:13px!important;letter-spacing:5px!important;fill:rgba(246,214,158,.7)!important}
+.fog-title{font-size:27px!important;letter-spacing:.2em!important}
+.fog-label{right:40px!important;bottom:28px!important}
+.sun-copy i{font-size:10.5px!important}
+.sun-copy b{font-size:21px!important;margin-top:5px!important}
+.c-sun{left:42px!important;bottom:26px!important}
+
+/* 节点：只留关号/关名/册数课时 */
+.node .plate-kicker{font-size:10.5px!important;letter-spacing:.08em!important;gap:5px!important}
+.node .plate-name{font-size:18px!important}
+.node .plate-meta{font-size:10.5px!important;color:#c4b49c!important;letter-spacing:.02em!important}
+.node .plate{padding:8px 10px 9px!important;gap:3px!important}
+
+/* 底栏：去 STATION / 沿途关卡说明；只留关名/状态/按钮/卡 */
+.dock-title{font-size:29px!important}
+.dock-facts{font-size:11.5px!important;gap:12px!important}
+.dock-facts b{font-size:12px!important}
+.dock .btn{font-size:11.5px!important}
+.dock-inner{padding-top:14px!important}
+.card-title{font-size:14.5px!important;line-height:1.35!important}
+.card-meta{font-size:10px!important;line-height:1.4!important}
+.card-meta .tag{font-size:9.5px!important;padding:1px 5px!important}
+.card-code{font-size:9.5px!important}
+.card-body{padding:8px 9px 9px!important}
+
+/* 关于：删长说明，只留页脚品牌 */
+.about{padding:26px 0 18px!important;background:transparent!important}
+.about-inner{padding:0 44px!important}
+.about-foot{margin:0!important;padding-top:14px!important;border-top:1px solid rgba(224,177,95,.12)!important;font-size:10px!important;letter-spacing:.08em!important;color:#c4b49c!important}
+.about-foot span{line-height:1.7}
+
+/* 全屏二级页：字级兜底 */
+.v-brand{font-size:9.5px!important}
+.v-brand i{display:none!important}
+.v-brand .v-mark{font-size:14px!important}
+.v-mini{font-size:10px!important}
+.v-kicker{font-size:11px!important}
+.v-meta{font-size:13px!important;color:#d6c6aa!important}
+.v-sub{font-size:12px!important}
+.v-sub-item{font-size:14px!important;padding:8px 0!important}
+.v-sub-item b{font-size:11px!important}
+.v-sub-item em{font-size:10px!important}
+.v-visual-meta{font-size:10px!important}
+.v-note{font-size:10.5px!important;line-height:1.8!important;color:#bfae96!important}
+.v-ov-title{font-size:18px!important}
+.v-ov-sub{font-size:10.5px!important}
+.v-ov-hint{font-size:10px!important}
+.ov-code{font-size:12.5px!important}
+.ov-title{font-size:13.5px!important;color:#d9cbb2!important}
+.v-cover-fallback{font-size:11px!important}
+.fnote{font-size:10px!important}
+
+/* 黑洞：变成可点击按钮；保留“现实”+ 进入按钮 */
+.black-hole{pointer-events:auto!important;cursor:pointer;border:0!important;background:transparent!important;color:inherit!important;font:inherit!important;padding:0!important;transition:transform .35s cubic-bezier(.2,.8,.2,1),filter .35s}
+.black-hole:hover{transform:translateY(-4px) scale(1.04);filter:drop-shadow(0 16px 44px rgba(255,150,70,.35))}
+.black-hole:focus-visible{outline:2px solid rgba(255,224,170,.8);outline-offset:8px;border-radius:14px}
+.black-hole:active{transform:translateY(-1px) scale(.99)}
+.bh-copy span{display:none!important}
+.bh-copy b{font-size:25px!important}
+.bh-copy i{font-size:11px!important;color:#c4b49c!important;margin-top:4px!important}
+.bh-enter{display:inline-flex;align-items:center;gap:6px;margin-top:9px;height:30px;padding:0 11px;border:1px solid rgba(255,220,160,.5);border-radius:999px;background:rgba(23,17,11,.55);font-family:var(--sans);font-size:11px;font-style:normal;letter-spacing:.08em;color:#ffe2ae;box-shadow:0 8px 20px rgba(0,0,0,.35);transition:border-color .2s,background .2s}
+.black-hole:hover .bh-enter{border-color:#ffe2ae;background:rgba(255,210,140,.14)}
+.bh-enter span{font-family:var(--mono);font-size:10px;color:#ffe2ae}
+.bh-stage{width:104px!important;height:104px!important}
+
+/* 终章：现实 */
+.real{position:fixed;inset:0;z-index:145;overflow:auto;background:
+  radial-gradient(70% 80% at 28% 48%,rgba(255,140,70,.12),transparent 64%),
+  radial-gradient(60% 70% at 80% 20%,rgba(40,80,120,.22),transparent 70%),
+  linear-gradient(150deg,#050507 0%,#130f09 48%,#040304 100%);
+  color:var(--paper);opacity:0;pointer-events:none;transition:opacity .4s}
+.real.on{opacity:1;pointer-events:auto}
+.real-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(224,177,95,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(224,177,95,.03) 1px,transparent 1px);background-size:96px 96px;pointer-events:none}
+.real-close{position:absolute;right:38px;top:28px;z-index:5;width:42px;height:42px;border:1px solid rgba(224,177,95,.35);background:rgba(22,17,11,.6);color:var(--gold);font-family:var(--mono);font-size:17px;cursor:pointer;transition:.22s}
+.real-close:hover{border-color:var(--gold);background:rgba(224,177,95,.1);transform:rotate(90deg)}
+.real-inner{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column;padding:34px 56px 24px}
+.real-top{display:flex;justify-content:space-between;gap:16px;font-family:var(--mono);font-size:9px;letter-spacing:.18em;color:var(--gold);flex:none;padding-right:70px}
+.real-brand{color:#c4b49c;font-size:9px}
+.real-main{flex:1;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);align-items:center;gap:48px;padding:18px 0}
+.real-bh{position:relative;display:grid;place-items:center;min-height:480px}
+.real-bh .bh-stage{width:220px!important;height:220px!important;transform:scale(1.9);filter:drop-shadow(0 30px 80px rgba(0,0,0,.8))}
+.real-bh .bh-disk{width:150px!important}
+.real-orbit{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.real-orbit i{position:absolute;border-radius:50%;border:1px solid rgba(255,220,160,.16);transform:rotate(-18deg) scaleY(.72)}
+.real-orbit i:nth-child(1){width:400px;height:400px}
+.real-orbit i:nth-child(2){width:560px;height:560px;opacity:.6}
+.real-orbit i:nth-child(3){width:760px;height:760px;opacity:.32}
+.real-copy{max-width:680px}
+.real-eyebrow{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;color:var(--gold)}
+.real-copy h2{font-family:var(--serif);font-size:clamp(72px,8.4vw,134px);line-height:.98;letter-spacing:.1em;color:#fff4dd;margin:22px 0 28px;font-weight:900;text-shadow:0 0 60px rgba(255,180,100,.22)}
+.real-lead{font-family:var(--serif);font-size:clamp(22px,2.2vw,32px);line-height:1.5;color:#f2e8d5;margin:0 0 18px;letter-spacing:.04em}
+.real-copy p{font-size:14px;line-height:2;color:#c4b49c;margin:0 0 8px;letter-spacing:.03em}
+.real-q{font-family:var(--serif);font-size:26px;letter-spacing:.12em;color:var(--gold);margin:26px 0 24px}
+.real-btns{display:flex;gap:12px;flex-wrap:wrap}
+.real-btns .btn{height:46px;padding:0 20px;font-size:12px}
+.real-foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:#9e8d77;padding-top:14px;border-top:1px solid rgba(224,177,95,.14);flex:none}
+body.real-open{overflow:hidden}
+body.shot .real{transition:none}
+@media (max-width: 1100px){
+  .real-main{grid-template-columns:1fr;gap:20px}
+  .real-bh{min-height:300px}
+  .real-bh .bh-stage{transform:scale(1.2)}
+  .real-copy h2{font-size:66px;margin:14px 0 18px}
+  .real-inner{padding:26px 26px 20px}
+}
+@media (prefers-reduced-motion: reduce){.black-hole,.real{transition:none!important}}
+
+/* ============ V10：星云变体 + 真实太阳/黑洞 ============ */
+.cosmos-veil{opacity:var(--sky-veil,.88)}
+/* 真实太阳 + 星环 */
+.sun-core{display:none!important}
+.sun-real{position:relative;z-index:2;width:96px;height:96px;object-fit:contain;border-radius:50%;display:block;
+  filter:drop-shadow(0 0 24px rgba(255,170,80,.7)) drop-shadow(0 0 60px rgba(230,120,50,.35)) saturate(1.06) brightness(1.05);}
+.sun-rings{z-index:4}
+.sun-halo{inset:-34px}
+/* 真实 M87 黑洞（EHT） */
+.bh-disk,.bh-core,.bh-lens,.bh-ring{display:none!important}
+.bh-real{position:relative;z-index:3;width:104px;height:104px;object-fit:cover;border-radius:50%;display:block;
+  filter:saturate(1.16) contrast(1.12) brightness(1.04);
+  box-shadow:0 0 34px rgba(255,150,70,.5),0 0 84px rgba(200,80,30,.28);}
+.real-bh .bh-real{width:240px;height:240px}
+.real-bh .bh-stage{transform:scale(1.15)}
+/* 星云方案切换条（只用按钮，点选） */
+.sky-lab{position:fixed;left:50%;top:72px;transform:translateX(-50%);z-index:75;display:flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid rgba(224,177,95,.28);border-radius:999px;background:rgba(22,17,10,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 14px 40px rgba(0,0,0,.45);max-width:92vw;overflow-x:auto}
+.sl-t{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:#c4b49c;white-space:nowrap;padding:0 4px}
+.sky-btn{height:30px;padding:0 12px;border:1px solid rgba(224,177,95,.22);border-radius:999px;background:transparent;color:#e8dcc6;font-family:var(--sans);font-size:11px;letter-spacing:.04em;white-space:nowrap;cursor:pointer;transition:.2s}
+.sky-btn:hover{border-color:rgba(255,226,170,.7);color:#fff3dc;background:rgba(224,177,95,.08)}
+.sky-btn:focus-visible{outline:2px solid rgba(255,226,170,.8);outline-offset:2px}
+.sky-btn.on{background:linear-gradient(180deg,#f0d49a,#d8b06a);color:#18120b;border-color:#f4dca6;font-weight:700}
+.sl-cur{font-family:var(--mono);font-size:9px;letter-spacing:.04em;color:var(--gold);white-space:nowrap;padding-left:4px}
+@media (max-width: 1100px){.sky-lab{top:66px;gap:4px;padding:6px 8px}.sl-t,.sl-cur{display:none}.sky-btn{height:28px;padding:0 9px;font-size:10px}}
+@media (prefers-reduced-motion: reduce){.sky-btn{transition:none}}
+body.shot .sky-lab{display:none}
+
+/* ============ V11：黑洞引力透镜/吞星 + 底部说明放大 ============ */
+/* 引力：悬停黑洞时行星被拉向黑洞；点击时整套吞进去 */
+.node{transform:translate(var(--pullX,0px),var(--pullY,0px)) translate(-50%,calc(var(--pin) / -2))!important;transition:transform .55s cubic-bezier(.2,.8,.2,1)!important}
+.black-hole{transition:transform .35s cubic-bezier(.2,.8,.2,1),filter .35s,opacity .35s!important}
+body.bh-hover .black-hole{filter:drop-shadow(0 18px 50px rgba(255,140,60,.42))}
+body.bh-off .black-hole{opacity:0!important;pointer-events:none!important;transform:translateY(-12px) scale(.98)!important}
+body.bh-suck .black-hole{transform:scale(1.06)!important;filter:drop-shadow(0 0 80px rgba(255,150,70,.65))!important}
+body.bh-suck .node .pin-no,
+body.bh-suck .node .plate,
+body.bh-suck .node .sat-ring,
+body.bh-suck .c-sun .sun-orb,
+body.bh-suck .c-sun .sun-copy,
+body.bh-suck .route-glow,
+body.bh-suck .route-main,
+body.bh-suck .route-flow,
+body.bh-suck .route-fog,
+body.bh-suck .t-label,
+body.bh-suck .fog-label,
+body.bh-suck .cartouche{opacity:0!important;transition:opacity .55s ease!important}
+.suck-planet{position:fixed;z-index:137;pointer-events:none;object-fit:contain;filter:drop-shadow(0 0 24px rgba(255,190,110,.55));will-change:transform}
+
+/* 底部说明：恢复 + 放大；黑底渐变保证可读；黑洞滚出屏幕 */
+.about{display:block!important;background:linear-gradient(180deg,rgba(5,4,3,0) 0%,rgba(5,4,3,.72) 16%,rgba(4,4,3,.9) 62%,rgba(3,3,3,.96) 100%)!important;border-top:0!important;padding:100px 54px 42px!important}
+.about::before{display:none!important}
+.about-inner{max-width:1780px!important;padding:0!important}
+.about-grid{display:grid!important;grid-template-columns:1.12fr 1.22fr .95fr 1.05fr!important;gap:40px!important}
+.about-brand .eyebrow{font-size:11px!important;letter-spacing:.16em!important;color:var(--gold)!important}
+.about-brand h2{font-size:36px!important;line-height:1.34!important;margin:16px 0 16px!important;letter-spacing:.04em!important}
+.about-brand p{font-size:14px!important;line-height:2!important;color:#cbbba2!important;max-width:36em!important}
+.about-seal{font-size:12px!important;padding:7px 14px!important;margin-top:20px!important}
+.about-col h3{font-size:20px!important;letter-spacing:.08em!important;margin-bottom:16px!important;padding-bottom:12px!important;color:#f4ead6!important}
+.about-col h3 span{font-size:10px!important}
+.about-col ul li,.about-col ol li{font-size:13.5px!important;line-height:1.92!important;color:#cbbba2!important;margin-bottom:9px!important;padding-left:15px!important}
+.about-col ul li::before{top:10px!important}
+.about-col ol li{padding-left:26px!important}
+.about-col ol li::before{font-size:10px!important;top:4px!important;color:var(--gold)!important}
+.about-col li b{color:#f6eedb!important}
+.hub-list li{margin-bottom:4px!important}
+.hub-list a{padding:7px 8px!important;gap:10px!important}
+.hub-no{font-size:10.5px!important;padding:2px 6px!important}
+.hub-txt b{font-size:13.5px!important;white-space:normal!important;line-height:1.4!important}
+.hub-txt small{font-size:11px!important;white-space:normal!important;line-height:1.5!important;color:#a99b83!important}
+.hub-arr{font-size:12px!important}
+.hub-tag{font-size:10px!important;padding:2px 7px!important}
+.link-btn{font-size:12px!important;margin-top:14px!important}
+.about-foot{font-size:10.5px!important;letter-spacing:.06em!important;color:#a99b83!important;margin-top:34px!important;padding-top:18px!important;border-top:1px solid rgba(224,177,95,.16)!important}
+@media (max-width: 1500px){.about{padding:84px 32px 34px!important}.about-grid{grid-template-columns:1.1fr 1.1fr 1fr!important;gap:28px!important}.about-brand{grid-column:1 / -1}.about-brand p{max-width:60em!important}}
+@media (max-width: 1000px){.about{padding:64px 22px 28px!important}.about-grid{grid-template-columns:1fr!important;gap:26px!important}.about-brand h2{font-size:30px!important}.about-col h3{font-size:18px!important}}
+@media (prefers-reduced-motion: reduce){.node,.suck-planet{transition:none!important}}
+
+/* 截图用：只看底部说明（正常页面里 about 在 hero 下方，滚下去黑洞会自动收掉） */
+body.about-only .stage,body.about-only .black-hole,body.about-only .sky-lab{display:none!important}
+body.about-only .topbar{position:relative!important;background:transparent!important}
+body.about-only .about{padding-top:54px!important}
+body.about-only #cosmos{opacity:.55}
+
+/* ============ V14：日核不动 + 核心旁白 + 轨道弯折 + 星云散开 ============ */
+/* 日核：入口 + 不动 + 旁边生成的话 */
+body.bh-suck .c-sun .sun-orb,body.bh-suck .c-sun .sun-copy{opacity:1!important}
+.c-sun{pointer-events:auto!important;text-decoration:none;color:inherit;cursor:pointer}
+.c-sun:hover .sun-real{filter:drop-shadow(0 0 28px rgba(255,185,95,.9)) drop-shadow(0 0 70px rgba(230,130,50,.48)) saturate(1.12) brightness(1.1)}
+.sun-go{display:inline-flex;align-items:center;gap:5px;margin-top:7px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:#f0d49a;border-bottom:1px dashed rgba(240,212,154,.42);padding-bottom:2px;transition:.25s}
+.c-sun:hover .sun-go{color:#fff5df;border-color:#f0d49a}
+.c-sun{z-index:60!important}
+.core-note{position:absolute;z-index:61;left:0;bottom:calc(100% + 18px);width:348px;padding:14px 18px 15px 17px;border-left:2px solid rgba(255,214,150,.65);
+  background:linear-gradient(90deg,rgba(5,4,3,.88),rgba(5,4,3,.48) 72%,rgba(5,4,3,0));
+  opacity:0;transform:translateY(10px);transition:opacity .45s ease,transform .55s cubic-bezier(.2,.8,.2,1);pointer-events:none;text-shadow:0 2px 15px rgba(0,0,0,.85)}
+body.bh-hover .core-note,body.bh-suck .core-note{opacity:1;transform:translateY(0)}
+.core-note i{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:#e0b15f;font-style:normal}
+.core-note b{display:block;font-family:var(--serif);font-size:24px;letter-spacing:.08em;color:#fff1d4;font-weight:900;margin:5px 0 5px;line-height:1.25}
+.core-note p{font-size:14.5px;line-height:1.78;color:#e8d8bd;margin:0}
+.c-sun i{font-size:12px!important;letter-spacing:.1em!important;line-height:1.3!important}
+.c-sun em{font-size:12px!important;letter-spacing:.06em!important;line-height:1.3!important}
+.c-sun b{font-size:21px!important;line-height:1.2!important}
+.sun-go{font-size:12px!important;margin-top:6px}
+/* 黑洞悬停时：标题板退场，把左下让给日核旁白；短/窄视口隐藏现实说明，避免撞第5关 */
+body.bh-hover .cartouche,body.bh-suck .cartouche{display:none!important}
+@media (max-width: 1600px), (max-height: 960px){
+  .black-hole{top:64px!important;right:14px!important}
+  .black-hole .bh-copy{display:flex!important;align-items:center!important;gap:2px!important;margin-top:2px!important}
+  .black-hole .bh-copy > span,.black-hole .bh-copy > i{display:none!important}
+  .black-hole .bh-copy b{font-size:15px!important;line-height:1.25!important;letter-spacing:.1em!important}
+.black-hole .bh-enter{font-size:12px!important;padding:3px 9px!important;margin-top:2px!important;border-width:1px!important}
+}
+@media (max-height: 760px){
+  #dock{transform:scale(.9)!important;transform-origin:50% 100%!important}
+}
+/* 主航线随行星一起弯向黑洞（JS 生成 route-warp 路径） */
+.route-warp{pointer-events:none;filter:drop-shadow(0 0 9px rgba(255,205,130,.65));opacity:0;transition:opacity .3s ease}
+body.bh-hover .route-warp,body.bh-drag .route-warp,body.bh-suck .route-warp{opacity:1!important}
+body.bh-hover .route-glow,body.bh-hover .route-main,body.bh-hover .route-flow,body.bh-hover .route-fog,
+body.bh-drag .route-glow,body.bh-drag .route-main,body.bh-drag .route-flow,body.bh-drag .route-fog{opacity:0!important;transition:opacity .3s ease!important}
+body.bh-hover .t-label,body.bh-hover .fog-label{opacity:.22;transition:opacity .4s ease}
+
+/* 行星轨道：被黑洞方向拉长、倾斜；吞星时随行星克隆一起弯折 */
+.node .orbit-warp{position:absolute;left:50%;top:calc(var(--pin) / 2);width:calc(var(--pin) * 2.15);height:calc(var(--pin) * 1.12);
+  border:1px solid rgba(255,220,160,.5);border-radius:50%;z-index:-1;pointer-events:none;
+  transform:translate(-50%,-50%) rotate(var(--orbRot,0rad)) scale(var(--orbStretch,1),.62);transform-origin:50% 50%;
+  box-shadow:0 0 22px rgba(224,177,95,.16),inset 0 0 18px rgba(224,177,95,.07);
+  opacity:0;transition:opacity .35s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+body.bh-hover .node .orbit-warp{opacity:.92}
+body.bh-suck .node .orbit-warp{opacity:.86!important}
+.node{transform:translate(var(--pullX,0px),var(--pullY,0px)) translate(-50%,calc(var(--pin) / -2)) scale(var(--suckScale,1)) rotate(var(--suckRot,0deg))!important}
+.suck-item{position:fixed;left:0;top:0;z-index:137;pointer-events:none;will-change:transform}
+.suck-planet{position:absolute;left:0;top:0;object-fit:contain;display:block;filter:drop-shadow(0 0 24px rgba(255,190,110,.55)) drop-shadow(0 10px 24px rgba(0,0,0,.7));will-change:transform}
+.suck-orbit{position:absolute;left:0;top:0;border:1.5px solid rgba(255,224,175,.62);border-radius:50%;pointer-events:none;
+  box-shadow:0 0 26px rgba(224,177,95,.28),inset 0 0 20px rgba(224,177,95,.09)}
+body.bh-suck .c-sun{filter:drop-shadow(0 0 30px rgba(255,150,70,.35))}
+@media (prefers-reduced-motion: reduce){.core-note,.node .orbit-warp{transition:none!important}}
+
+/* ============ V15：日核（序章）下方标题卡，和行星卡对齐；网页版第一课入口 ============ */
+.c-sun{display:block!important;width:92px!important;bottom:122px!important}
+.sun-card{position:absolute;left:0;top:calc(100% + 12px);width:302px;padding:11px 14px 12px 14px;display:flex;flex-direction:column;gap:3px;
+  background:linear-gradient(160deg,rgba(22,17,11,.94),rgba(22,17,11,.88));border:1px solid rgba(224,177,95,.38);border-radius:8px;
+  box-shadow:0 14px 38px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,235,200,.06);backdrop-filter:blur(12px);pointer-events:auto;
+  transition:border-color .25s,box-shadow .25s,transform .25s}
+.c-sun:hover .sun-card,.c-sun:focus-visible .sun-card{border-color:rgba(255,226,170,.82);box-shadow:0 18px 46px rgba(0,0,0,.62),0 0 28px rgba(224,177,95,.16);transform:translateY(-2px)}
+.sun-card i{font-family:var(--mono);font-size:12px;letter-spacing:.13em;color:#e0b15f;font-style:normal;line-height:1.3}
+.sun-card b{font-family:var(--serif);font-size:21px;letter-spacing:.1em;color:#fff1d4;font-weight:900;line-height:1.25}
+.sun-card small{font-family:var(--sans);font-size:12px;letter-spacing:.02em;color:#c9b89d;line-height:1.45}
+.sun-card .sun-go{margin-top:4px;font-family:var(--sans);font-size:12px;letter-spacing:.06em;color:#f0d49a;display:inline-flex;align-items:center;gap:4px;border-bottom:1px dashed rgba(240,212,154,.42);padding-bottom:2px;align-self:flex-start}
+.c-sun:hover .sun-card .sun-go{color:#fff5df;border-color:#f0d49a}
+@media (max-height: 760px){
+  .c-sun{bottom:104px!important}
+  .sun-orb{transform:scale(.66);transform-origin:50% 100%}
+  .sun-card{top:calc(100% + 8px);width:286px;padding:9px 12px 10px}
+  .sun-card b{font-size:19px}
+  .sun-card small{font-size:12px}
+}
+@media (min-height: 761px) and (max-height: 960px){
+  .c-sun{bottom:136px!important}
+  .sun-orb{transform:scale(.8);transform-origin:50% 100%}
+}
+
+/* ============ V16：概念黑洞（NASA 艺术概念图：深影 + 橙金吸积盘 + 蓝白喷流）；DOM 只留可点热区/文案 ============ */
+.black-hole .bh-real{display:block!important;width:112px!important;height:112px!important;border-radius:50%!important;object-fit:cover!important;
+  filter:saturate(1.06) contrast(1.06) brightness(1.04)!important;
+  box-shadow:0 0 30px rgba(255,150,70,.42),0 0 80px rgba(210,90,30,.22),0 14px 34px rgba(0,0,0,.65)!important}
+.black-hole .bh-glow,.black-hole .bh-ring{display:none!important}
+.black-hole .bh-stage{background:transparent!important;filter:none!important}
+.black-hole:hover .bh-real,body.bh-hover .black-hole .bh-real{filter:saturate(1.16) contrast(1.08) brightness(1.1)!important;box-shadow:0 0 40px rgba(255,170,80,.62),0 0 100px rgba(220,100,35,.32),0 14px 34px rgba(0,0,0,.65)!important}
+
+/* 从上到下自检：底栏卡标题/元信息偏小，顺手提到可读档（标签 11 / 标题 13 / 编号 10.5） */
+.card-title{font-size:13px!important;line-height:1.38!important}
+.card-meta{font-size:11px!important}
+.card-code{font-size:10.5px!important}
+
+/* ============ V17：落位零变色 + 真丝滑（FLIP/transform，不再动 left/top/width/height） ============ */
+/* 预览：封面保持全彩原色；只用虚线框 + SLOT 角标表示待落位；卡片底色/边框/标题/元信息与落位后完全一致 */
+#dock.is-preview .card{background:rgba(23,17,11,.72)!important;border-style:solid!important;border-color:rgba(230,197,131,.16)!important}
+#dock.is-preview .card .card-cover{background:#18120b!important}
+#dock.is-preview .card .card-cover img{opacity:1!important;filter:saturate(.92) contrast(1.03)!important}
+#dock.is-preview .card .card-cover::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(22,17,11,.42),transparent 36%,rgba(22,17,11,.52))!important;border:0!important;padding:0!important}
+#dock.is-preview .card .card-cover::before{content:"SLOT / 待落位";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:#f5dfae;border:1px dashed rgba(255,224,170,.62);padding:4px 9px;border-radius:4px;background:rgba(22,17,11,.78);pointer-events:none;backdrop-filter:blur(3px)}
+#dock.is-preview .card .card-title{color:#f1e9d8!important}
+#dock.is-preview .card .card-meta{opacity:1!important}
+/* 落位中：目标卡封面不再变暗/去色，和飞来的封面保持同一颜色 */
+#dock.is-preview.is-landing .card .card-cover img,
+#dock.is-landing .card .card-cover img{opacity:1!important;filter:saturate(.92) contrast(1.03)!important}
+
+/* 兜底：落位结束后卡封面永远保持全彩可见（任何旧规则都不许把它压暗/去色） */
+#dock .card .card-cover{opacity:1!important}
+#dock .card .card-cover img{opacity:1!important}
+
+/* 审核返工 1：去掉底栏封面上的 ::after 暗渐变，预览/飞卡/落定三态只由同一张图决定，零色差 */
+#dock .card .card-cover::after,.fly-card .card-cover::after{content:none!important}
+#dock.is-preview .card .card-cover::before{font-size:12px}
+
+/* 审核返工 3：短视口日核再下移并缩小，光晕不贴标题卡；序章卡仍在底栏上方 */
+@media (max-height: 760px){
+  .c-sun{bottom:94px!important}
+  .sun-orb{transform:scale(.6)}
+  .sun-card{width:272px;padding:8px 11px 9px}
+}
+@media (min-height: 761px) and (max-height: 960px){
+  .c-sun{bottom:128px!important}
+  .sun-orb{transform:scale(.76)}
+}
+#dock.is-landing .card .card-cover{opacity:1!important}
+/* 飞卡：就是目标 cover 本体；无边框/无底色/无阴影；只动 transform，走合成层 */
+.fly-card{position:fixed!important;left:0!important;top:0!important;z-index:136;pointer-events:none;overflow:hidden;
+  border:0!important;border-radius:10px;background:transparent!important;box-shadow:none!important;
+  display:block!important;font-family:inherit!important;font-size:inherit!important;color:inherit!important;
+  transform-origin:0 0;will-change:transform;contain:layout paint}
+.fly-card .card-cover{width:100%!important;height:100%!important;aspect-ratio:auto!important;border-radius:0!important}
+.fly-card .card-cover img{width:100%!important;height:100%!important;object-fit:cover!important;display:block!important;filter:saturate(.92) contrast(1.03)!important}
+
+/* ============ 4K 电影感封面（?shot=cover）：藏起信息板/底栏，只留 Carina + 星图 + 标题 ============ */
+.cinema-cover{display:none;position:fixed;inset:0;z-index:4;pointer-events:none;
+  background:linear-gradient(90deg,rgba(4,3,2,.92) 0%,rgba(4,3,2,.72) 28%,rgba(4,3,2,.26) 52%,rgba(4,3,2,.05) 72%,rgba(4,3,2,.35) 100%),
+             linear-gradient(180deg,rgba(4,3,2,.55) 0%,rgba(4,3,2,.05) 26%,rgba(4,3,2,.12) 62%,rgba(4,3,2,.82) 100%)}
+.cover-only .cinema-cover{display:block}
+.cover-only .stage,.cover-only .about,.cover-only .topbar,.cover-only .dock,.cover-only .cartouche,.cover-only .sky-lab{display:none!important}
+.cover-only .black-hole{z-index:80!important}
+.cover-only .c-sun{z-index:70!important}
+.cc-inner{position:absolute;left:64px;right:64px;top:52px;bottom:52px;display:flex;flex-direction:column;justify-content:space-between}
+.cc-brand{display:flex;align-items:center;gap:12px}
+.cc-brand img{width:42px;height:42px}
+.cc-brand b{display:block;font-family:"STSong","Songti SC",serif;font-size:21px;letter-spacing:.14em;color:#f4ead6}
+.cc-brand span{display:block;font-family:Consolas,monospace;font-size:12px;letter-spacing:.12em;color:#a99b83;margin-top:4px}
+.cc-kicker{font-family:Consolas,monospace;font-size:16px;letter-spacing:.22em;color:#e0b15f;display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.cc-kicker:before{content:"";width:34px;height:1px;background:#e0b15f}
+.cc-title{font-family:"STSong","Songti SC",serif;font-size:146px;line-height:1.05;letter-spacing:.08em;font-weight:900;color:#fff6e2;margin:0;text-shadow:0 18px 80px rgba(0,0,0,.8)}
+.cc-title em{font-style:normal;color:#ffd99a}
+.cc-sub{font-family:"STSong","Songti SC",serif;font-size:34px;letter-spacing:.08em;color:#f2dfc0;margin-top:22px;text-shadow:0 8px 34px rgba(0,0,0,.8)}
+.cc-sub b{color:#ffdca0;font-weight:400}
+.cc-meta{display:flex;align-items:center;gap:14px;margin-top:26px;font-family:Consolas,monospace;font-size:12px;letter-spacing:.12em;color:#c9b68f}
+.cc-meta b{color:#e0b15f;font-weight:400}
+.cc-foot{display:flex;justify-content:space-between;align-items:center;font-family:Consolas,monospace;font-size:12px;letter-spacing:.1em;color:#b7a58d}
+.cc-foot b{color:#e0b15f;font-weight:400}
+
+/* ============ V12：Carina 真图动态 + 落位连续 + 序章命名 ============ */
+/* 落位时底栏卡不再消失：文字一直在，只有封面从上方飞入卡槽 */
+#dock.is-landing .card{opacity:1!important;animation:none!important;transform:none!important}
+#dock.is-landing .card .card-cover{opacity:.35;transition:opacity .25s}
+#dock.is-landing .card .card-cover img{opacity:.05!important}
+
+/* ============ V17 最终优先规则（文件最末；预览/飞卡/落定三态零色差） ============ */
+#dock.is-preview .card{background:rgba(23,17,11,.72)!important;border-style:solid!important;border-color:rgba(230,197,131,.16)!important}
+#dock.is-preview .card .card-cover{background:#18120b!important;opacity:1!important}
+#dock.is-preview .card .card-cover img{opacity:1!important;filter:saturate(.92) contrast(1.03)!important}
+#dock.is-preview .card .card-cover::after,.fly-card .card-cover::after{content:none!important}
+#dock.is-preview .card .card-cover::before{content:"SLOT / 待落位";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:#f5dfae;border:1px dashed rgba(255,224,170,.62);padding:5px 9px;border-radius:4px;background:rgba(22,17,11,.82);pointer-events:none;backdrop-filter:blur(3px)}
+#dock.is-preview .card .card-title{color:#f1e9d8!important}
+#dock.is-preview .card .card-meta{opacity:1!important}
+#dock .card .card-cover{opacity:1!important}
+#dock .card .card-cover img{opacity:1!important}
+#dock.is-landing .card{opacity:1!important}
+#dock.is-landing .card .card-cover{opacity:1!important}
+#dock.is-landing .card .card-cover img{opacity:1!important;filter:saturate(.92) contrast(1.03)!important}
+
+/* 短视口：日核再下移 + 关掉大光晕，避免光晕贴到标题卡底边；序章卡仍完整 */
+@media (max-height: 760px){
+  .c-sun{bottom:86px!important}
+  .sun-orb{transform:scale(.58)}
+  .sun-halo{display:none!important}
+  .sun-card{width:266px;padding:8px 10px 9px}
+}
+
+/* ============================================================
+   V18 修订
+   1) 标题卡更靠左上
+   2) 底栏卡全部改暖黑金（去掉青绿/青色标签），和外部暖色一致
+   3) 日核卡改成和行星卡同款；第 4 关上移，贴近上方行星
+   4) 现实终章字号放大
+   5) 落位改“原位点亮”：不飞缩略图、零拉伸；SLOT 淡出 + 金线扫过 + 卡片轻落
+   6) 纯黑洞（SVG 黑核 + 吸积盘 + 光子环），不用图片；极少靠近才扭曲
+   ============================================================ */
+
+/* 1. 标题卡左上 */
+.cartouche{left:30px!important;top:64px!important}
+@media (max-height:760px){.cartouche{left:24px!important;top:62px!important}}
+
+/* 2. 暖色卡片体系 */
+body{--muted:#b9a88d}
+.card{background:rgba(23,17,11,.82)!important;border-color:rgba(230,197,131,.2)!important}
+.card:hover,.card:focus-visible{background:rgba(24,18,11,.94)!important;border-color:rgba(240,212,154,.66)!important}
+.card-cover{background:#140f0a!important}
+.card-code{background:rgba(22,17,11,.8)!important;border-color:rgba(230,197,131,.38)!important}
+.card-meta{color:#c4b49c!important}
+.tag[data-tag="核心"]{color:#ffd894;border-color:rgba(255,216,148,.38);background:rgba(255,216,148,.07)}
+.tag[data-tag="常用"]{color:#f0c58a;border-color:rgba(240,197,138,.36);background:rgba(240,197,138,.08)}
+.tag[data-tag="基础"]{color:#e6d2a8;border-color:rgba(230,210,168,.34);background:rgba(230,210,168,.07)}
+.tag[data-tag="了解"]{color:#cdbfa5;border-color:rgba(205,191,165,.28);background:rgba(205,191,165,.06)}
+.tag[data-tag="附件"]{color:#ffb1a0;border-color:rgba(255,177,160,.34);background:rgba(255,177,160,.06)}
+.sub-tag[data-tag="常用"]{color:#f0c58a;border-color:rgba(240,197,138,.32)}
+.sub-tag[data-tag="基础"]{color:#e6d2a8;border-color:rgba(230,210,168,.3)}
+#dock{background:linear-gradient(180deg,rgba(23,17,11,.86),rgba(22,17,11,.96))!important;border-top-color:rgba(230,197,131,.2)!important}
+#dock.is-preview .card{background:rgba(23,17,11,.82)!important;border-color:rgba(230,197,131,.2)!important}
+
+/* 3. 日核卡：与行星 plate 同款（176 宽、暖黑底、金边、居中），不再是大号特例 */
+.c-sun{width:92px!important}
+.sun-card{left:50%!important;width:190px!important;padding:7px 9px 8px!important;gap:2px!important;border-radius:10px!important;
+  align-items:center!important;text-align:center!important;transform:translateX(-50%)!important;
+  background:rgba(22,17,11,.82)!important;border:1px solid rgba(230,197,131,.22)!important;
+  box-shadow:0 10px 24px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,235,200,.05)!important;backdrop-filter:blur(9px)!important}
+.c-sun:hover .sun-card,.c-sun:focus-visible .sun-card{border-color:rgba(230,197,131,.62)!important;background:rgba(23,18,11,.94)!important;transform:translateX(-50%) translateY(-2px)!important;box-shadow:0 16px 32px rgba(0,0,0,.5),0 0 0 1px rgba(230,197,131,.12)!important}
+.sun-card i{font-size:12px!important;letter-spacing:.1em!important;color:var(--gold)!important}
+.sun-card b{font-size:18px!important;letter-spacing:.05em!important;color:#f7f0e0!important}
+.sun-card small{font-size:12px!important;color:#c4b49c!important}
+.sun-card .sun-go{font-size:12px!important;margin-top:2px!important;align-self:center!important;color:#e6c583!important}
+
+/* 第 4 关上移，贴近上方行星 */
+.node[data-id="ch4"]{top:52.3%!important}
+
+/* 4. 现实终章：字号与外面一致，别再看不清 */
+.real-top{font-size:12px!important;letter-spacing:.14em!important}
+.real-brand{font-size:11.5px!important}
+.real-eyebrow{font-size:13px!important;letter-spacing:.16em!important}
+.real-lead{font-size:clamp(24px,2.2vw,32px)!important}
+.real-copy p{font-size:15.5px!important;line-height:1.95!important;color:#d2c2a8!important}
+.real-q{font-size:29px!important;margin:24px 0 22px!important}
+.real-btns .btn{height:48px!important;padding:0 22px!important;font-size:14px!important}
+.real-foot{font-size:11px!important;line-height:1.6!important}
+.real-close{width:44px!important;height:44px!important;font-size:18px!important}
+
+/* 5. 落位：原位点亮；无飞卡、无缩放、无拉伸 */
+#dock .fly-card{display:none!important}
+#dock.is-landing .card{animation:cardSettle .62s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--fi,0)*52ms)}
+@keyframes cardSettle{0%{transform:translateY(4px)}60%{transform:translateY(-2px)}100%{transform:translateY(0)}}
+#dock.is-landing .card .card-cover::before{opacity:0!important;transition:opacity .16s ease!important;transition-delay:calc(var(--fi,0)*52ms)}
+#dock.is-landing .card .card-cover::after{content:""!important;position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:linear-gradient(108deg,transparent 32%,rgba(255,236,200,.42) 48%,rgba(255,214,150,.18) 56%,transparent 70%);
+  transform:translateX(-135%);animation:fillSweep .72s cubic-bezier(.3,.6,.2,1) both;animation-delay:calc(var(--fi,0)*52ms)}
+@keyframes fillSweep{0%{transform:translateX(-135%)}100%{transform:translateX(135%)}}
+#dock.is-landing .card .card-cover{box-shadow:inset 0 0 0 1px rgba(255,226,170,.35)}
+
+/* 6. 纯黑洞 SVG（黑核 + 吸积盘 + 光子环）；不用图片 */
+.black-hole .bh-real,.real-bh .bh-real{display:none!important}
+.black-hole .bh-glow,.black-hole .bh-ring,.real-bh .bh-glow,.real-bh .bh-ring{display:none!important}
+.bh-art{width:100%;height:100%;display:block;overflow:visible}
+.black-hole .bh-stage{width:112px!important;height:112px!important}
+.real-bh .bh-stage{width:320px!important;height:320px!important;transform:none!important}
+.real-bh .bh-art{width:320px!important;height:320px!important}
+.bh-art .bh-spin{transform-origin:120px 120px;animation:bhSpin 22s linear infinite}
+@keyframes bhSpin{to{transform:rotate(360deg)}}
+.black-hole:hover .bh-art,body.bh-hover .black-hole .bh-art{filter:drop-shadow(0 0 26px rgba(255,150,60,.55)) brightness(1.12)}
+
+/* 7. 序章网页 PPT 嵌入层 */
+.prelude-viewer{position:fixed;inset:0;z-index:190;display:none;background:#050403}
+.prelude-viewer.on{display:block}
+.prelude-viewer iframe{width:100%;height:100%;border:0;display:block}
+.pv-bar{position:absolute;left:0;right:0;top:0;height:46px;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:0 16px 0 22px;
+  background:linear-gradient(180deg,rgba(4,3,2,.92),rgba(4,3,2,.4));color:#e6c583;font-family:var(--mono);font-size:11px;letter-spacing:.12em;pointer-events:none}
+.pv-bar button{pointer-events:auto;height:32px;padding:0 13px;border:1px solid rgba(224,177,95,.4);border-radius:999px;background:rgba(22,17,11,.82);color:#f2e2c4;font-family:var(--sans);font-size:12px;cursor:pointer}
+.pv-bar button:hover{border-color:#f4dca6;color:#fff5df}
+
+/* ============ V19：流星/火种/星座 + 纯黑洞吸积盘“陀螺式”绕转 ============ */
+#ambient{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.gold-sweep{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0;
+  background:linear-gradient(105deg,transparent 40%,rgba(255,220,160,.08) 48%,rgba(255,235,200,.18) 50%,rgba(255,220,160,.08) 52%,transparent 60%);
+  transform:translateX(-120%)}
+.gold-sweep.run{animation:goldSweep 1.15s cubic-bezier(.3,.7,.2,1) both}
+@keyframes goldSweep{0%{transform:translateX(-120%);opacity:0}18%{opacity:1}100%{transform:translateX(120%);opacity:0}}
+
+/* 吸积盘：椭圆倾角固定，只在盘面内“流过”；不再整体旋转造成上下翻转 */
+.bh-flow{animation:bhFlow 28s linear infinite}
+.bh-flow.b{animation-duration:21s;animation-direction:reverse}
+.bh-flow.c{animation-duration:34s;animation-delay:-9s}
+.bh-haze{animation:bhHaze 7s ease-in-out infinite alternate}
+@keyframes bhFlow{to{stroke-dashoffset:-260}}
+@keyframes bhHaze{from{opacity:.5}to{opacity:.9}}
+@media (prefers-reduced-motion: reduce){.bh-flow,.bh-haze{animation:none!important}}
+
+/* 日核卡不得越出左边界：整组右移 14px，190 宽卡左边留 11px；geo002 再右移 80px（中心 112→192） */
+.c-sun{left:100px!important} /* geo011: sun left another 20px -> center x=152 */
+
+
+/* ===== 2026-12-18 改名「电气自动化星海」：7 字标题适配 ===== */
+.c-title{font-size:46px!important;letter-spacing:.04em!important}
+.brand-prod b{font-size:13px!important;letter-spacing:.08em!important}
+
+@media (max-width:640px){.c-title{font-size:38px!important}}
+
+
+/* ============ 2026-12-23 · 星球 3D 升级配套：V8 同款虚拟小星环（常显） ============ */
+/* 原 orbit-warp 平时 opacity:0（仅黑洞悬停出现）；现按用户要求与 V8 一致，每颗星球常显：实线环 + 虚线外环 + 小星点，选中更亮 */
+.node .orbit-warp{
+  opacity:.96!important; z-index:5!important;
+  border:1.3px solid rgba(255,229,180,.66)!important;
+  box-shadow:0 0 12px rgba(255,205,138,.30), inset 0 0 9px rgba(255,205,138,.12)!important;
+  transform:translate(-50%,-50%) rotate(-16deg) scale(var(--orbStretch,1),.62)!important;
+}
+.node .orbit-warp::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px dashed rgba(255,230,186,.44);pointer-events:none}
+.node .orbit-warp::before{content:"";position:absolute;right:-1px;top:46%;width:5px;height:5px;border-radius:50%;background:#fff2cf;box-shadow:0 0 9px rgba(255,232,186,.95);pointer-events:none}
+/* 每关按 V8 比例设定环尺寸（只作用于星球环） */
+.node[data-id="ch0"] .orbit-warp{width:136px!important;height:94px!important}
+.node[data-id="ch1"] .orbit-warp{width:104px!important;height:66px!important}
+.node[data-id="ch2"] .orbit-warp{width:122px!important;height:77px!important}
+.node[data-id="ch3"] .orbit-warp{width:154px!important;height:116px!important}
+.node[data-id="ch4"] .orbit-warp{width:140px!important;height:88px!important}
+.node[data-id="ch5"] .orbit-warp{width:126px!important;height:81px!important}
+.node[data-id="ch6"] .orbit-warp{width:132px!important;height:82px!important}
+.node[aria-pressed="true"] .orbit-warp{border-color:#ffe9bb!important;box-shadow:0 0 18px rgba(255,214,150,.60), inset 0 0 12px rgba(255,214,150,.24)!important}
+.node[data-id="ch4"] .orbit-warp{opacity:.85!important} /* 土星自带大环，外圈小星环略收，避免压过本体 */
+
+
+/* ============ 2026-12-23 10:35 · V8 方向补齐：太阳/黑洞升级 + hero 上移 + 品牌 + 搜索居中 ============ */
+/* 1) 搜索框居中（原 flex 流里偏左，中心 x817 vs 960） */
+.topbar .ks-search{position:absolute!important;left:50%!important;top:13px!important;transform:translateX(-50%)!important;margin:0!important;width:min(470px,30vw)!important;max-width:470px!important;min-width:220px!important;flex:none!important;z-index:60}
+/* 2) 左上角 hero 卡片上移 20px（stage 内 top 64→44；viewport y 128→108） */
+.cartouche{top:44px!important}
+/* 3) 太阳：原 942 高视口被 media 缩到 .76（70px）→ 比地球 80 还小；放大 3D 亮化为 127px，并上提避免压序章卡 */
+.c-sun .sun-orb{transform:translateY(-24px) scale(1.32)!important;transform-origin:50% 50%!important}
+.c-sun .sun-real{filter:drop-shadow(0 0 28px rgba(255,182,92,.85)) drop-shadow(0 0 72px rgba(236,124,44,.42)) saturate(1.10) brightness(1.08) contrast(1.04)!important}
+.c-sun .sun-rings{opacity:.95}
+.c-sun:hover .sun-real{filter:drop-shadow(0 0 34px rgba(255,196,110,.95)) drop-shadow(0 0 86px rgba(240,134,50,.55)) saturate(1.16) brightness(1.14)!important}
+/* 4) 黑洞：换 V8 事件视界亮环+一圈倾斜星环 SVG（保留原 button 的点击/hover/吞星动效；旧 bh-art 隐藏） */
+.black-hole{width:196px!important}
+.black-hole .bh-stage{width:150px!important;height:120px!important;background:transparent!important;filter:none!important;overflow:visible!important}
+.black-hole .bh-stage>.bh-art{display:none!important}
+.black-hole .bh-stage::before{content:"";display:block;width:150px;height:120px;background:url("brand/v8-blackhole.svg?v=1") center/contain no-repeat;
+  filter:drop-shadow(0 0 14px rgba(255,176,92,.34)) drop-shadow(0 0 36px rgba(255,130,55,.18));
+  animation:bhV8Glow 7s ease-in-out infinite alternate}
+@keyframes bhV8Glow{from{filter:drop-shadow(0 0 12px rgba(255,176,92,.28)) drop-shadow(0 0 30px rgba(255,130,55,.14))}to{filter:drop-shadow(0 0 20px rgba(255,190,110,.46)) drop-shadow(0 0 48px rgba(255,138,60,.25))}}
+.black-hole:hover .bh-stage::before,body.bh-hover .black-hole .bh-stage::before{filter:drop-shadow(0 0 24px rgba(255,196,118,.62)) drop-shadow(0 0 60px rgba(255,138,60,.34)) brightness(1.12)}
+/* 5) 品牌：V8 标志已换入；品牌区略加呼吸感 */
+.brand-mark{filter:drop-shadow(0 0 12px rgba(232,197,131,.38))!important}
+
+
+/* ============ 2026-12-23 10:50 · 黑洞 hover「日核彩蛋」重做（不干涉、更精心） ============ */
+/* 普通序章卡在黑洞时刻退场；把 quote 做成与 hero 同尺寸的玻璃叙述卡，落在原 hero 的位置，给太阳留白 */
+.c-sun .sun-card{transition:opacity .32s ease,transform .36s ease}
+body.bh-hover .c-sun .sun-card,body.bh-suck .c-sun .sun-card{opacity:0!important;transform:translateY(10px)!important;pointer-events:none!important}
+.core-note{
+  left:-30px!important; bottom:calc(100% + 46px)!important;
+  width:448px!important; min-height:288px!important; box-sizing:border-box;
+  padding:24px 28px 20px 30px!important;
+  background:linear-gradient(152deg,rgba(24,18,12,.96) 0%,rgba(15,12,9,.90) 58%,rgba(10,9,8,.82) 100%)!important;
+  border:1px solid rgba(232,197,131,.34)!important; border-left:2px solid rgba(255,221,166,.78)!important;
+  border-radius:18px!important;
+  box-shadow:0 26px 64px rgba(0,0,0,.62),0 0 0 1px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,242,215,.12),0 0 40px rgba(232,170,92,.10)!important;
+  backdrop-filter:blur(16px) saturate(1.2); -webkit-backdrop-filter:blur(16px) saturate(1.2);
+  overflow:hidden; z-index:61!important;
+  opacity:0; transform:translateY(12px) scale(.985);
+  transition:opacity .5s cubic-bezier(.2,.8,.2,1),transform .6s cubic-bezier(.2,.8,.2,1);
+  text-shadow:0 2px 18px rgba(0,0,0,.8);
+}
+body.bh-hover .core-note,body.bh-suck .core-note{opacity:1!important;transform:translateY(0) scale(1)!important}
+/* 右上角日冕纹样 */
+.core-note::before{content:"";position:absolute;right:-58px;top:-52px;width:240px;height:240px;border-radius:50%;
+  background:radial-gradient(circle at 50% 50%,rgba(255,198,112,.26) 0%,rgba(255,160,80,.10) 38%,transparent 68%);
+  border:1px solid rgba(255,214,150,.16); box-shadow:inset 0 0 0 18px rgba(255,190,110,.035),inset 0 0 0 40px rgba(255,190,110,.022); pointer-events:none}
+.core-note::after{content:"黑洞吞得下光，吞不下已经点亮的核。   —— 星海手记"; display:block; margin-top:16px; padding-top:12px;
+  border-top:1px solid rgba(232,197,131,.2); font-family:var(--mono); font-size:10.5px; letter-spacing:.06em; color:#bfae91; line-height:1.6}
+.core-note i{display:flex!important;align-items:center;gap:8px;font-family:var(--mono)!important;font-size:11px!important;letter-spacing:.2em!important;color:#e6bc74!important}
+.core-note i::before{content:"✦";font-size:12px;color:#ffd994;text-shadow:0 0 10px rgba(255,200,120,.8)}
+.core-note b{font-family:var(--serif)!important;font-size:34px!important;letter-spacing:.09em!important;color:#fff4dc!important;font-weight:900;margin:9px 0 8px!important;line-height:1.15!important}
+.core-note p{font-size:15px!important;line-height:1.85!important;color:#e9d9be!important;margin:0!important;letter-spacing:.02em}
+/* 黑洞时刻：太阳轻抬、增辉、星环加速；给彩蛋做主角 */
+body.bh-hover .c-sun .sun-orb,body.bh-suck .c-sun .sun-orb{transform:translateY(-24px) scale(1.38)!important;transition:transform .55s cubic-bezier(.2,.8,.2,1)!important}
+body.bh-hover .c-sun .sun-real,body.bh-suck .c-sun .sun-real{filter:drop-shadow(0 0 34px rgba(255,196,110,.98)) drop-shadow(0 0 92px rgba(240,134,50,.60)) saturate(1.16) brightness(1.15)!important}
+body.bh-hover .c-sun .sun-rings,body.bh-suck .c-sun .sun-rings{animation-duration:16s!important;opacity:1!important}
+body.bh-hover .c-sun .sun-halo,body.bh-suck .c-sun .sun-halo{filter:blur(9px);opacity:1;animation:none!important;transform:scale(1.16);transition:transform .55s ease}
+/* 其它界面在黑洞时刻让位、压暗一点，焦点落在日核与黑洞 */
+body.bh-hover .node .pcard,body.bh-suck .node .pcard{opacity:.72!important;transition:opacity .4s ease}
+body.bh-hover .topbar{background:linear-gradient(180deg,rgba(22,17,11,.98),rgba(22,17,11,.92) 70%,rgba(22,17,11,.14))!important}
+
+
+/* ============ 2026-12-23 11:00 · 日核卡小字放大 + 太阳星环固定倾角（同其他行星，不再旋转翻转） ============ */
+/* 1) 彩蛋卡底部小字：10.5px → 13px，稍亮，行高放开 */
+.core-note::after{font-size:13px!important;line-height:1.75!important;letter-spacing:.045em!important;color:#d6c4a5!important;margin-top:17px!important;padding-top:13px!important}
+.core-note i{font-size:12px!important;letter-spacing:.19em!important}
+.core-note p{font-size:15.5px!important;line-height:1.9!important}
+/* 2) 太阳星环：取消 sunRing 360° 旋转；内层 <g> 的 -24° 也取消，统一 -16°，与行星 orbit-warp 同倾角 */
+.c-sun .sun-rings{animation:none!important;transform:rotate(40deg)!important;transform-origin:50% 50%!important;opacity:.95}
+.c-sun .sun-rings>g{transform:none!important}
+body.bh-hover .c-sun .sun-rings,body.bh-suck .c-sun .sun-rings{animation:none!important;transform:rotate(40deg)!important}
+
+
+/* ============ 2026-12-23 11:15 · 点击吸星：黑洞立刻缓慢放大（1→1.5，1.45s，配合同步吞星 1.55s） ============ */
+.black-hole .bh-stage{transform-origin:50% 50%!important;transition:transform 1.45s cubic-bezier(.22,.08,.3,1),filter 1.3s ease!important;will-change:transform}
+body.bh-suck .black-hole .bh-stage{transform:scale(1.5) translateY(-2px)!important;filter:drop-shadow(0 0 26px rgba(255,190,110,.55))!important}
+body.bh-suck .black-hole .bh-stage::before{filter:drop-shadow(0 0 28px rgba(255,198,120,.72)) drop-shadow(0 0 74px rgba(255,140,62,.42)) brightness(1.16)!important}
+/* 吸星时按钮本体只做轻微闪烁，不再靠 1.06 的按钮缩放顶替 */
+body.bh-suck .black-hole{transform:scale(1.02) translateY(-2px)!important;filter:drop-shadow(0 0 60px rgba(255,160,80,.55))!important;transition:transform 1.45s cubic-bezier(.22,.08,.3,1),filter 1.3s ease!important}
+/* 很轻的呼吸光晕，不喧宾夺主 */
+@keyframes bhSuckAura{0%{opacity:.35;transform:scale(.92)}100%{opacity:.95;transform:scale(1.22)}}
+body.bh-suck .black-hole::after{content:"";position:absolute;left:50%;top:60px;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;pointer-events:none;z-index:-1;
+  background:radial-gradient(circle,rgba(255,190,110,.35) 0%,rgba(255,140,60,.16) 38%,transparent 68%);animation:bhSuckAura 1.2s ease-out infinite alternate}
+
+
+/* ============ 2026-12-23 11:30 · 星球尺寸收紧（近等大，缩小月球/火星与木星的差距） ============ */
+.node[data-id="ch0"]{--pin:74px!important}   /* Earth 80→74 */
+.node[data-id="ch1"]{--pin:64px!important}   /* Moon 56→64 */
+.node[data-id="ch2"]{--pin:70px!important}   /* Mars 66→70 */
+.node[data-id="ch3"]{--pin:84px!important}   /* Jupiter 98→84 */
+.node[data-id="ch4"]{--pin:140px!important}  /* Saturn 132→140 (含环) */
+.node[data-id="ch5"]{--pin:68px!important}   /* Uranus 68 不变 */
+.node[data-id="ch6"]{--pin:72px!important}   /* Neptune 70→72 */
+/* 星环随星球直径同比（非土星 1.72 / 1.18，土星 1.06 / .67；原比例） */
+.node[data-id="ch0"] .orbit-warp{width:127px!important;height:87px!important}
+.node[data-id="ch1"] .orbit-warp{width:110px!important;height:76px!important}
+.node[data-id="ch2"] .orbit-warp{width:120px!important;height:83px!important}
+.node[data-id="ch3"] .orbit-warp{width:144px!important;height:99px!important}
+.node[data-id="ch4"] .orbit-warp{width:148px!important;height:94px!important}
+.node[data-id="ch5"] .orbit-warp{width:117px!important;height:80px!important}
+.node[data-id="ch6"] .orbit-warp{width:124px!important;height:85px!important}
+
+
+/* 2026-12-23 11:35 · 土星星环不算体积：pin 195 使土星本体球径≈75（与地球/木星同阶），环只是外饰；小星环 orbit-warp 仍 148×94（独立于球径） */
+.node[data-id="ch4"]{--pin:195px!important}
+
+/* concept-v2: 8 levels planet sizes */
+.node[data-id=ch0]{--pin:52px;--orb:96px}
+.node[data-id=ch1]{--pin:74px;--orb:112px}
+.node[data-id=ch2]{--pin:80px;--orb:112px}
+.node[data-id=ch3]{--pin:66px;--orb:108px}
+.node[data-id=ch4]{--pin:98px;--orb:128px}
+.node[data-id=ch5]{--pin:132px;--orb:154px}
+.node[data-id=ch6]{--pin:68px;--orb:112px}
+.node[data-id=ch7]{--pin:70px;--orb:116px}
+
+/* concept-v2b: authoritative 8-level planet sizes */
+.node[data-id="ch0"]{--pin:80px!important;--orb:112px}
+.node[data-id="ch1"]{--pin:78px!important;--orb:112px}
+.node[data-id="ch2"]{--pin:74px!important;--orb:112px}
+.node[data-id="ch3"]{--pin:70px!important;--orb:108px}
+.node[data-id="ch4"]{--pin:90px!important;--orb:128px}
+.node[data-id="ch5"]{--pin:195px!important;--orb:154px}
+.node[data-id="ch6"]{--pin:68px!important;--orb:112px}
+.node[data-id="ch7"]{--pin:72px!important;--orb:116px}
+
+/* 2026-12-23 20:15 · 用户确认：星球整体再缩约10%（相对 18:00 版） */
+.node[data-id=ch0]{--pin:72px!important}
+.node[data-id=ch1]{--pin:70px!important}
+.node[data-id=ch2]{--pin:66px!important}
+.node[data-id=ch3]{--pin:63px!important}
+.node[data-id=ch4]{--pin:81px!important}
+.node[data-id=ch5]{--pin:176px!important}
+.node[data-id=ch6]{--pin:61px!important}
+.node[data-id=ch7]{--pin:65px!important}
+
+/* 2026-12-23 20:40 用户反馈：第5关（土星）下方卡片文字离球太远，单独上提 38px（pin 大但可见球体小） */
+.node[data-id=ch5] .plate{margin-top:-38px!important}
+
+
+/* ============ 2026-12-24 · geo002：星环 hover 常亮 + 沿路线滑行的亮星环指示器 ============ */
+/* 太阳、行星已在新坐标；此段只负责星环交互视觉，不改既有选中/常态配色。 */
+.node .orbit-warp{
+  transition:opacity .28s ease,border-color .3s ease,box-shadow .3s ease,transform .6s cubic-bezier(.2,.8,.2,1);
+}
+.node:hover .orbit-warp,.node:focus-visible .orbit-warp{
+  opacity:1!important;
+  border-color:#ffe9bb!important;
+  box-shadow:0 0 18px rgba(255,214,150,.60),inset 0 0 12px rgba(255,214,150,.24)!important;
+}
+.ring-traveler{
+  position:absolute;left:0;top:0;width:130px;height:86px;margin:-43px 0 0 -65px;z-index:8;
+  pointer-events:none;border:1.5px solid #ffe9bb;border-radius:50%;
+  background:radial-gradient(ellipse at 50% 50%,rgba(255,221,166,.12) 0%,rgba(255,221,166,.035) 56%,transparent 76%);
+  box-shadow:0 0 18px rgba(255,214,150,.88),0 0 42px rgba(255,194,112,.38),inset 0 0 12px rgba(255,214,150,.32);
+  transform:translate3d(var(--rt-x,0px),var(--rt-y,0px),0) rotate(-16deg) scaleY(.62);
+  transform-origin:50% 50%;
+  opacity:0;visibility:hidden;
+  will-change:transform,opacity;
+}
+.ring-traveler.is-on{opacity:1;visibility:visible}
+.ring-traveler::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px dashed rgba(255,230,186,.80);pointer-events:none}
+.ring-traveler::before{content:"";position:absolute;right:-1px;top:46%;width:5px;height:5px;border-radius:50%;background:#fff6dd;box-shadow:0 0 12px rgba(255,238,196,1),0 0 22px rgba(255,214,150,.72);pointer-events:none}
+@media (prefers-reduced-motion: reduce){
+  .ring-traveler{display:none!important}
+}
+
+/* geo013：日核彩蛋卡自适应缩小 —— 小屏不再被 mapField 顶部裁掉 */
+.core-note{bottom:calc(100% + var(--coreGap,46px))!important;transform-origin:left bottom!important}
+body.bh-hover .core-note,body.bh-suck .core-note{transform:translateY(0) scale(var(--coreScale,1))!important}

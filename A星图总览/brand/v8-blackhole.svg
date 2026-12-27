@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="blackhole" viewBox="0 0 160 128" fill="none" aria-hidden="true">
+        <defs>
+          <radialGradient id="bhGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffd89d" stop-opacity=".70"/><stop offset=".40" stop-color="#ffa150" stop-opacity=".34"/><stop offset=".72" stop-color="#ff7c34" stop-opacity=".13"/><stop offset="1" stop-color="#ff7c34" stop-opacity="0"/></radialGradient>
+          <radialGradient id="bhAura" cx="50%" cy="50%" r="50%"><stop offset=".48" stop-color="#ffae5c" stop-opacity=".34"/><stop offset=".62" stop-color="#ff9a48" stop-opacity=".17"/><stop offset="1" stop-color="#ff9a48" stop-opacity="0"/></radialGradient>
+          <linearGradient id="bhDisk" x1="16" y1="48" x2="146" y2="86" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffb45b"/><stop offset=".22" stop-color="#ffe0a4"/><stop offset=".42" stop-color="#fff9e8"/><stop offset=".58" stop-color="#ffd27e"/><stop offset=".78" stop-color="#ff9a45"/><stop offset="1" stop-color="#d26725"/></linearGradient>
+          <linearGradient id="ehRing" x1="38" y1="36" x2="126" y2="96" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffb45b"/><stop offset=".20" stop-color="#ffe1a6"/><stop offset=".39" stop-color="#fffdf3"/><stop offset=".55" stop-color="#ffdc9c"/><stop offset=".74" stop-color="#ffb05a"/><stop offset=".90" stop-color="#ffd28a"/><stop offset="1" stop-color="#ff9e48"/></linearGradient>
+          <radialGradient id="bhCore" cx="44%" cy="42%" r="60%"><stop offset="0" stop-color="#000"/><stop offset=".63" stop-color="#020201"/><stop offset=".82" stop-color="#0d0703"/><stop offset=".94" stop-color="#32170a"/><stop offset="1" stop-color="#8d4a1f"/></radialGradient>
+          <filter id="bhBlur" x="-40%" y="-60%" width="180%" height="220%"><feGaussianBlur stdDeviation="3.2"/></filter>
+        </defs>
+        <!-- 暖金外晕（柔光） -->
+        <ellipse cx="80" cy="64" rx="76" ry="55" fill="url(#bhGlow)" opacity=".92"/>
+        <circle cx="80" cy="64" r="46" fill="url(#bhAura)" opacity=".8" filter="url(#bhBlur)"/>
+        <!-- 原有星环（加回 1 圈）：倾斜吸积盘带，先画在视界后面 -->
+        <g transform="rotate(-17 80 64)">
+          <ellipse cx="80" cy="64" rx="63" ry="21.5" stroke="#ffad5a" stroke-width="12" opacity=".25" filter="url(#bhBlur)"/>
+          <ellipse cx="80" cy="64" rx="62" ry="21" stroke="url(#bhDisk)" stroke-width="6.5" opacity=".97"/>
+          <ellipse cx="80" cy="64" rx="61" ry="20.2" stroke="#fff4d8" stroke-width="1.35" opacity=".72"/>
+        </g>
+        <!-- 事件视界黑核 -->
+        <circle cx="80" cy="64" r="27" fill="url(#bhCore)"/>
+        <!-- 吸积盘前半弧（压过黑核下缘，形成遮挡层次；仍属同一圈） -->
+        <g transform="rotate(-17 80 64)">
+          <path d="M18.3 66 A62 21 0 0 0 141.7 66" stroke="url(#bhDisk)" stroke-width="5.6" stroke-linecap="round" opacity=".95"/>
+        </g>
+        <!-- 唯一的事件视界亮环（圆，光子环）：外柔光 + 主环 + 局部 hot highlight -->
+        <circle cx="80" cy="64" r="27.6" stroke="#ffb463" stroke-width="7" opacity=".36" filter="url(#bhBlur)"/>
+        <circle cx="80" cy="64" r="27.4" stroke="url(#ehRing)" stroke-width="2.9"/>
+        <path d="M55 54 A27.6 27.6 0 0 1 90 37.2" stroke="#fffdf3" stroke-width="1.9" opacity=".96" stroke-linecap="round"/>
+        <path d="M104 77 A27.6 27.6 0 0 1 80 91.4" stroke="#ffe7b9" stroke-width="1.7" opacity=".82" stroke-linecap="round"/>
+        <path d="M53 71 A27.4 27.4 0 0 0 64 86" stroke="#ffd08a" stroke-width="1.3" opacity=".7" stroke-linecap="round"/>
+      </svg>

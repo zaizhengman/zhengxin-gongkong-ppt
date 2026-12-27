@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none" role="img" aria-label="心火 · 正心工控知途">
+  <defs>
+    <linearGradient id="gold" x1="20" y1="20" x2="220" y2="220">
+      <stop offset="0" stop-color="#fff1cf"/><stop offset=".38" stop-color="#f0c987"/><stop offset=".72" stop-color="#d59a45"/><stop offset="1" stop-color="#9a6526"/>
+    </linearGradient>
+    <linearGradient id="sun" x1="60" y1="44" x2="190" y2="204" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff9e7"/><stop offset=".38" stop-color="#ffe2a4"/><stop offset=".72" stop-color="#eaa257"/><stop offset="1" stop-color="#b85a2d"/>
+    </linearGradient>
+    <linearGradient id="inner" x1="120" y1="100" x2="120" y2="180" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff6d9"/><stop offset=".5" stop-color="#ffd08a"/><stop offset="1" stop-color="#d76b36"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffd38c" stop-opacity=".38"/><stop offset=".55" stop-color="#d99a4a" stop-opacity=".12"/><stop offset="1" stop-color="#d99a4a" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="cut">
+      <rect width="240" height="240" fill="#fff"/>
+      <path d="M120 56 C125 78 143 87 154 100 C169 117 170 136 162 155 C152 179 135 194 120 207 C105 194 88 179 78 155 C70 136 71 117 86 100 C97 87 115 78 120 56 Z" fill="#000"/>
+    </mask>
+  </defs>
+  <circle cx="120" cy="120" r="104" fill="url(#halo)"/>
+  <g transform="rotate(-26 120 120)">
+    <ellipse cx="120" cy="120" rx="110" ry="49" stroke="url(#gold)" stroke-width="2.2" stroke-dasharray="470 92" stroke-dashoffset="-18" stroke-linecap="round"/>
+  </g>
+  <circle cx="120" cy="120" r="77" fill="url(#sun)" mask="url(#cut)"/>
+  <path d="M120 103 C126 117 136 124 136 138 C136 153 129 165 120 175 C111 165 104 153 104 138 C104 124 114 117 120 103 Z" fill="url(#inner)"/>
+  <circle cx="120" cy="144" r="4.2" fill="#fffbe9"/>
+  <circle cx="226" cy="120" r="4" fill="#ffe8bb"/>
+</svg>

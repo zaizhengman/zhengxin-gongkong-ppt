@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 170" fill="none" role="img" aria-label="正心工控 · 知途">
+  <defs>
+    <linearGradient id="lg" x1="20" y1="20" x2="220" y2="220">
+      <stop offset="0" stop-color="#fff1cf"/><stop offset=".4" stop-color="#ecc47c"/><stop offset="1" stop-color="#b17a30"/>
+    </linearGradient>
+    <linearGradient id="ls" x1="60" y1="44" x2="190" y2="204" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff9e7"/><stop offset=".4" stop-color="#ffe2a4"/><stop offset="1" stop-color="#c96c35"/>
+    </linearGradient>
+    <linearGradient id="li" x1="120" y1="100" x2="120" y2="180" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff6d9"/><stop offset="1" stop-color="#d76b36"/>
+    </linearGradient>
+    <mask id="lm">
+      <rect width="240" height="240" fill="#fff"/>
+      <path d="M120 56 C125 78 143 87 154 100 C169 117 170 136 162 155 C152 179 135 194 120 207 C105 194 88 179 78 155 C70 136 71 117 86 100 C97 87 115 78 120 56 Z" fill="#000"/>
+    </mask>
+  </defs>
+  <g transform="translate(8 8) scale(.64)">
+    <g transform="rotate(-26 120 120)">
+      <ellipse cx="120" cy="120" rx="110" ry="49" stroke="url(#lg)" stroke-width="2.6" stroke-dasharray="470 92" stroke-dashoffset="-18"/>
+    </g>
+    <circle cx="120" cy="120" r="77" fill="url(#ls)" mask="url(#lm)"/>
+    <path d="M120 103 C126 117 136 124 136 138 C136 153 129 165 120 175 C111 165 104 153 104 138 C104 124 114 117 120 103 Z" fill="url(#li)"/>
+    <circle cx="120" cy="144" r="4.2" fill="#fffbe9"/>
+  </g>
+  <text x="184" y="76" fill="#f2e8d5" font-family="STSong, Songti SC, SimSun, serif" font-size="42" font-weight="700" letter-spacing="5">正心工控</text>
+  <text x="187" y="108" fill="#e0b15f" font-family="STSong, Songti SC, SimSun, serif" font-size="21" letter-spacing="4">知途 · ZHITU</text>
+  <text x="187" y="134" fill="#8f7f68" font-family="Consolas, monospace" font-size="8.5" letter-spacing="2.4">ZHENGXIN INDUSTRIAL AUTOMATION / ZHITU ATLAS</text>
+</svg>

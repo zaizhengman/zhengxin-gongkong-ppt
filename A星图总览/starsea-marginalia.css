@@ -1,0 +1,232 @@
+/* ============================================================
+   星海手记 · Marginalia —— V6.1.032 彩蛋窗口
+   独立命名空间 .hb-*，不污染 027 原版样式；只挂在星图首页。
+   ============================================================ */
+:root{
+  --hb-gold:#e8c583; --hb-gold-hi:#ffe7b8; --hb-paper:#f4ecd9; --hb-mute:#b9ad98; --hb-dim:#8d8370;
+  --hb-ink:#0b0907; --hb-ink2:#15100b; --hb-line:rgba(232,197,131,.26);
+}
+.hb-entry{
+  position:fixed; right:0; top:50%; transform:translateY(-50%); z-index:120;
+  writing-mode:vertical-rl; text-orientation:mixed; letter-spacing:.28em;
+  padding:15px 7px 15px 8px; border-radius:12px 0 0 12px;
+  border:1px solid rgba(232,197,131,.36); border-right:0;
+  background:linear-gradient(180deg,rgba(20,15,10,.94),rgba(11,9,7,.92));
+  color:#e9d8b7; font:12px/1.15 "Microsoft YaHei",sans-serif; cursor:pointer;
+  box-shadow:-6px 0 22px rgba(0,0,0,.42), inset 1px 0 0 rgba(255,240,215,.07);
+  transition:padding-right .25s ease, color .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+.hb-entry:hover,.hb-entry:focus-visible{color:#fff4dc; border-color:rgba(255,224,170,.72); padding-right:12px; box-shadow:-10px 0 30px rgba(0,0,0,.55),0 0 24px rgba(232,197,131,.16); outline:none}
+.hb-entry .hb-entry-star{display:inline-block; margin-bottom:7px; color:#ffd88e; font-size:13px; text-shadow:0 0 10px rgba(255,206,130,.8); transform:rotate(90deg)}
+.hb-entry.is-owner{color:#ffe9bc; border-color:rgba(255,224,170,.68)}
+.hb-entry.is-owner::after{content:"从业者"; writing-mode:vertical-rl; margin-top:7px; font-size:9.5px; letter-spacing:.16em; color:#f3c77f; opacity:.95}
+
+/* backdrop & drawer */
+.hb-backdrop{position:fixed; inset:0; z-index:210; background:radial-gradient(90% 90% at 50% 50%,rgba(5,4,3,.46),rgba(4,3,2,.72)); opacity:0; pointer-events:none; transition:opacity .38s ease; backdrop-filter:blur(2px)}
+.hb-backdrop.is-open{opacity:1; pointer-events:auto}
+.hb-drawer{
+  position:fixed; top:0; right:0; bottom:0; width:min(600px,94vw); z-index:220;
+  display:flex; flex-direction:column;
+  background:
+    radial-gradient(120% 70% at 108% -8%, rgba(255,196,112,.17), transparent 46%),
+    radial-gradient(90% 80% at -10% 108%, rgba(126,72,30,.20), transparent 55%),
+    linear-gradient(152deg,#1a130d 0%,#100c08 52%,#0a0806 100%);
+  border-left:1px solid rgba(232,197,131,.36);
+  box-shadow:-34px 0 90px rgba(0,0,0,.72), inset 1px 0 0 rgba(255,242,215,.08);
+  transform:translateX(102%); transition:transform .55s cubic-bezier(.2,.82,.2,1);
+  color:var(--hb-paper);
+}
+.hb-drawer.is-open{transform:translateX(0)}
+.hb-drawer::before{content:""; position:absolute; inset:0; pointer-events:none; opacity:.44; background-image:radial-gradient(1px 1px at 18% 22%,rgba(255,232,190,.6),transparent),radial-gradient(1px 1px at 82% 14%,rgba(255,232,190,.5),transparent),radial-gradient(1px 1px at 64% 58%,rgba(255,232,190,.32),transparent),radial-gradient(1px 1px at 30% 78%,rgba(255,232,190,.35),transparent); background-size:260px 260px,300px 300px,230px 230px,280px 280px}
+.hb-head{position:relative; display:flex; align-items:center; gap:12px; padding:24px 26px 16px; border-bottom:1px solid rgba(232,197,131,.18)}
+.hb-head .hb-kicker{font-family:var(--mono,Consolas,monospace); font-size:9.5px; letter-spacing:.28em; color:#c9a563; text-transform:uppercase}
+.hb-head h2{font-family:"STSong","SimSun",serif; font-weight:700; font-size:26px; letter-spacing:.16em; color:#fff2d6; margin:0; line-height:1}
+.hb-head .hb-sub{font-family:var(--mono,Consolas,monospace); font-size:8.5px; letter-spacing:.22em; color:#8f806a; margin-left:auto; padding-right:8px; text-align:right}
+.hb-close{margin-left:4px; width:30px; height:30px; border-radius:50%; border:1px solid rgba(232,197,131,.32); background:rgba(14,11,8,.6); color:#e3d4b9; font-size:15px; line-height:1; cursor:pointer; flex:none; transition:all .25s}
+.hb-close:hover{color:#fff3d8; border-color:rgba(255,224,170,.7); background:rgba(232,197,131,.12)}
+.hb-body{position:relative; flex:1; min-height:0; display:flex; align-items:stretch; padding:20px 24px 8px}
+.hb-book{position:relative; flex:1; min-height:0; display:grid; grid-template-columns:196px 1fr; gap:0; border:1px solid rgba(232,197,131,.2); border-radius:14px; background:linear-gradient(160deg,rgba(31,23,16,.72),rgba(11,9,7,.6)); box-shadow:0 24px 52px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,242,215,.06); overflow:hidden}
+.hb-book::after{content:""; position:absolute; left:196px; top:18px; bottom:18px; width:1px; background:linear-gradient(180deg,transparent,rgba(232,197,131,.24),transparent); pointer-events:none}
+.hb-side{position:relative; padding:22px 18px 18px 22px; display:flex; flex-direction:column; min-height:0}
+.hb-folio{font-family:var(--mono,Consolas,monospace); font-size:9px; letter-spacing:.24em; color:#b99c68; margin-bottom:14px}
+.hb-art{flex:1; display:flex; align-items:center; justify-content:center; min-height:0}
+.hb-art svg{max-width:100%; max-height:100%; overflow:visible}
+.hb-side-foot{margin-top:12px; font-family:var(--mono,Consolas,monospace); font-size:8.5px; letter-spacing:.14em; color:#7c705d}
+.hb-read{position:relative; padding:26px 26px 22px 24px; display:flex; flex-direction:column; min-height:0; overflow:auto; scrollbar-width:thin; scrollbar-color:rgba(232,197,131,.25) transparent}
+.hb-page{display:none; flex:1; min-height:0; flex-direction:column}
+.hb-page.is-active{display:flex; animation:hbPageIn .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes hbPageIn{from{opacity:0; transform:translateY(9px)}to{opacity:1; transform:none}}
+.hb-eyebrow{font-family:var(--mono,Consolas,monospace); font-size:9.5px; letter-spacing:.24em; color:#d4a95c; margin-bottom:12px}
+.hb-title{font-family:"STSong","SimSun",serif; font-weight:700; font-size:38px; line-height:1.14; letter-spacing:.06em; color:#fff2d7; margin:0 0 6px}
+.hb-title small{display:block; font-family:var(--mono,Consolas,monospace); font-size:9px; letter-spacing:.26em; color:#9f8c6d; font-weight:400; margin-top:12px}
+.hb-page[data-page="3"] .hb-title{font-size:31px; white-space:nowrap; letter-spacing:.015em}
+.hb-lead{font-size:16px; line-height:1.9; color:#eadbc1; margin:14px 0 0; letter-spacing:.02em}
+.hb-lead b{color:#fff2d6; font-weight:700}
+.hb-quote{font-family:"STSong","SimSun",serif; font-size:20px; line-height:1.75; color:#fff0d0; letter-spacing:.04em; border-left:2px solid rgba(232,197,131,.56); padding-left:14px; margin:16px 0 0}
+.hb-small{font-size:12.5px; line-height:1.85; color:#b7a78b; margin:14px 0 0}
+.hb-rule{height:1px; background:linear-gradient(90deg,rgba(232,197,131,.34),transparent); margin:16px 0 12px}
+.hb-tag{display:inline-flex; align-items:center; height:24px; padding:0 10px; border-radius:99px; border:1px solid rgba(232,197,131,.3); color:#e8cf9e; font-family:var(--mono,Consolas,monospace); font-size:9px; letter-spacing:.14em; background:rgba(232,197,131,.06); white-space:nowrap}
+.hb-btn{display:inline-flex; align-items:center; gap:7px; width:max-content; max-width:100%; margin-top:16px; padding:9px 13px; border-radius:9px; border:1px solid rgba(232,197,131,.42); background:rgba(232,197,131,.08); color:#f6e4bd; font-size:12px; letter-spacing:.05em; cursor:pointer; transition:all .25s}
+.hb-btn:hover,.hb-btn:focus-visible{border-color:#f3d28f; color:#fff5dd; background:rgba(232,197,131,.16); outline:none}
+.hb-btn.primary{background:linear-gradient(135deg,#f2d49c,#d6a456); color:#1c1308; border-color:transparent; font-weight:700}
+.hb-btn.primary:hover{filter:brightness(1.08); color:#1c1308}
+.hb-nav{position:relative; display:flex; align-items:center; gap:12px; padding:12px 26px 20px; border-top:1px solid rgba(232,197,131,.14)}
+.hb-nav-btn{width:34px; height:34px; border-radius:50%; border:1px solid rgba(232,197,131,.30); background:rgba(15,11,8,.65); color:#e6d4b0; font-size:15px; cursor:pointer; transition:all .25s}
+.hb-nav-btn:hover:not(:disabled){border-color:#f4d494; color:#fff3d8; background:rgba(232,197,131,.12)}
+.hb-nav-btn:disabled{opacity:.26; cursor:default}
+.hb-dots{display:flex; align-items:center; gap:7px; margin:0 auto}
+.hb-dot{width:5px; height:5px; border-radius:50%; border:0; padding:0; background:rgba(232,197,131,.25); cursor:pointer; transition:all .25s}
+.hb-dot.is-active{width:18px; border-radius:4px; background:#f0c77d; box-shadow:0 0 12px rgba(240,199,125,.45)}
+.hb-count{font-family:var(--mono,Consolas,monospace); font-size:10px; letter-spacing:.14em; color:#a8946f; min-width:44px; text-align:right}
+.hb-footnote{position:relative; padding:0 26px 16px; font-size:10.5px; color:#8c7d66; letter-spacing:.05em}
+.hb-kbd{display:inline-block; padding:1px 6px; border:1px solid rgba(232,197,131,.32); border-radius:4px; font-family:var(--mono,Consolas,monospace); font-size:10px; color:#f1dcb4; margin:0 2px}
+
+/* page 01 sun */
+.hb-sun{width:150px; height:150px; position:relative; display:grid; place-items:center}
+.hb-sun::before{content:""; position:absolute; inset:-34px; border-radius:50%; background:radial-gradient(circle,rgba(255,208,132,.35),rgba(255,154,70,.12) 42%,transparent 70%); filter:blur(6px)}
+.hb-sun img{width:120px; height:120px; object-fit:contain; position:relative; z-index:2; filter:drop-shadow(0 0 22px rgba(255,170,80,.82)) drop-shadow(0 0 56px rgba(230,120,50,.38)) saturate(1.06) brightness(1.06)}
+.hb-sun-rings{position:absolute; inset:-14px; z-index:3; pointer-events:none; animation:hbSunRing 36s linear infinite}
+.hb-sun-rings ellipse{transform-origin:120px 120px}
+@keyframes hbSunRing{to{transform:rotate(360deg)}}
+
+/* page 02 outside orbit */
+.hb-orbit{width:220px; height:220px; position:relative}
+.hb-outside{font-family:var(--mono,Consolas,monospace); font-size:9px; letter-spacing:.16em; color:#ffd89a; border:1px solid rgba(255,205,140,.5); padding:5px 8px; border-radius:4px; display:inline-flex; flex-direction:column; align-items:center; line-height:1.4; transform:rotate(-7deg); box-shadow:0 0 18px rgba(255,170,80,.12); background:rgba(14,10,8,.55); cursor:pointer; transition:all .25s}
+.hb-outside:hover{border-color:#ffe4b6; color:#fff2d5; background:rgba(232,197,131,.12)}
+.hb-outside b{font-family:"STSong","SimSun",serif; font-size:11px; letter-spacing:.18em; font-weight:700}
+.hb-stamp-row{display:flex; align-items:center; gap:10px; margin-top:14px; flex-wrap:wrap}
+
+/* page 03 phi */
+.hb-phi{position:relative; width:100%; height:190px; border:1px solid rgba(232,197,131,.2); border-radius:8px; overflow:hidden; background:linear-gradient(180deg,rgba(12,10,8,.72),rgba(22,15,10,.36))}
+.hb-phi .hb-guide{position:absolute; top:0; bottom:0; border-left:1px dashed rgba(255,215,150,.5)}
+.hb-phi .hb-guide.h2{border-left-style:solid; border-left-color:rgba(255,220,160,.8)}
+.hb-phi .hb-guide span{position:absolute; top:8px; left:6px; font-family:var(--mono,Consolas,monospace); font-size:9px; letter-spacing:.08em; color:#e5c17e; white-space:nowrap}
+.hb-phi .hb-golden-dot{position:absolute; top:50%; width:7px; height:7px; border-radius:50%; background:#ffe4ae; box-shadow:0 0 12px rgba(255,205,130,.9); transform:translate(-50%,-50%)}
+.hb-phi-ratio{font-family:"STSong","SimSun",serif; font-size:45px; letter-spacing:.04em; color:#ffe6b4; line-height:1}
+.hb-phi-ratio em{font-family:var(--mono,Consolas,monospace); font-size:12px; font-style:normal; letter-spacing:.14em; color:#b79a69; margin-left:8px}
+
+/* page 04 identity */
+.hb-idcard{border:1px solid rgba(232,197,131,.26); border-radius:12px; padding:16px 16px 14px; background:linear-gradient(155deg,rgba(37,27,18,.7),rgba(11,9,7,.55)); position:relative; overflow:hidden}
+.hb-idrow{display:flex; align-items:center; gap:14px}
+.hb-idbadge{width:76px; height:76px; border-radius:50%; border:1px solid rgba(232,197,131,.5); display:grid; place-items:center; flex:none; color:#e8c583; font-family:"STSong","SimSun",serif; font-size:18px; letter-spacing:.04em; background:radial-gradient(circle at 35% 25%,rgba(255,212,150,.26),rgba(20,15,10,.5) 60%); text-align:center; line-height:1.15; transition:all .5s}
+.hb-idbadge.is-owner{background:radial-gradient(circle at 35% 25%,rgba(255,226,172,.38),rgba(72,42,16,.62) 60%); border-color:#f6d494; color:#fff4d8; box-shadow:0 0 28px rgba(240,190,110,.3); transform:rotate(-5deg)}
+.hb-idbadge small{display:block; font-family:var(--mono,Consolas,monospace); font-size:8px; letter-spacing:.14em; color:#b89a6b; margin-bottom:4px}
+.hb-idtext{font-size:13px; line-height:1.8; color:#d5c4a8}
+.hb-idtext b{color:#fff0d3}
+.hb-stats{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:rgba(232,197,131,.16); border:1px solid rgba(232,197,131,.16); border-radius:8px; overflow:hidden; margin-top:14px}
+.hb-stats div{background:rgba(15,12,9,.84); padding:9px 4px 8px; text-align:center}
+.hb-stats b{display:block; font-family:var(--mono,Consolas,monospace); font-size:17px; color:#ffe7b3; letter-spacing:.02em}
+.hb-stats span{display:block; font-size:9.5px; color:#a9987d; margin-top:4px}
+.hb-stars{display:flex; align-items:center; gap:5px; margin-top:13px}
+.hb-star{width:22px; height:22px; border-radius:50%; border:1px solid rgba(232,197,131,.24); background:rgba(12,10,8,.6); color:#8e7e66; font-family:var(--mono,Consolas,monospace); font-size:8px; cursor:pointer; padding:0; transition:all .3s}
+.hb-star.is-lit{border-color:#f3cf88; color:#ffe8b8; background:radial-gradient(circle at 35% 25%,rgba(255,215,150,.32),rgba(50,30,12,.6)); box-shadow:0 0 12px rgba(243,207,136,.28)}
+.hb-star:hover{border-color:#ffe4b1}
+.hb-stars-label{font-size:10.5px; color:#a9987d; margin-left:6px}
+.hb-stamp{display:none; margin-top:12px; font-family:"STSong","SimSun",serif; font-size:22px; letter-spacing:.12em; color:#ffcf95; border:2px solid rgba(255,180,110,.62); border-radius:8px; padding:7px 14px; width:max-content; transform:rotate(-4deg); text-shadow:0 0 18px rgba(255,150,70,.3)}
+.hb-idcard.is-owner .hb-stamp{display:block; animation:hbStampIn .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes hbStampIn{from{opacity:0; transform:rotate(-4deg) scale(1.5)}to{opacity:1; transform:rotate(-4deg) scale(1)}}
+
+/* page 05 blank */
+.hb-blank{flex:1; display:flex; flex-direction:column; justify-content:center; gap:20px; padding:8px 0}
+.hb-blank p{font-family:"STSong","SimSun",serif; font-size:23px; line-height:1.7; color:#f2e4c8; letter-spacing:.06em; margin:0}
+.hb-blank p small{display:block; font-family:var(--mono,Consolas,monospace); font-size:9px; letter-spacing:.2em; color:#b29260; margin-bottom:8px}
+.hb-blank .hb-gap{height:1px; background:linear-gradient(90deg,rgba(232,197,131,.3),transparent); margin:2px 0}
+.hb-blank em{font-size:12px; line-height:1.9; color:#a99a82; font-style:normal; letter-spacing:.02em}
+
+/* page 06 one byte */
+.hb-byte{margin-top:12px; padding:9px 8px 9px; border:1px solid rgba(232,197,131,.24); border-radius:12px; background:linear-gradient(155deg,rgba(37,27,18,.72),rgba(11,9,7,.55)); position:relative; overflow:hidden}
+.hb-byte::before{content:""; position:absolute; inset:0; pointer-events:none; background:radial-gradient(70% 65% at 50% 0%,rgba(255,198,118,.10),transparent 72%)}
+.hb-byte-grid{position:relative; display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap:4px}
+.hb-byte-cell{display:flex; flex-direction:column; align-items:center; min-width:0; padding:7px 0; border:1px solid rgba(232,197,131,.22); border-radius:6px; background:linear-gradient(180deg,rgba(255,205,130,.10),rgba(10,8,6,.5) 62%); box-shadow:inset 0 1px 0 rgba(255,236,200,.10); text-align:center}
+.hb-byte-idx{font-family:var(--mono,Consolas,monospace); font-size:7px; line-height:1; letter-spacing:.02em; color:#c09a5c}
+.hb-byte-val{font-family:var(--mono,Consolas,monospace); font-size:19px; line-height:1; color:#ffe7b8; text-shadow:0 0 12px rgba(255,196,112,.65); margin-top:5px}
+.hb-byte-star{font-size:8.5px; line-height:1; color:#d8c6a4; margin-top:7px; white-space:nowrap}
+.hb-byte-lv{font-family:var(--mono,Consolas,monospace); font-size:7.5px; line-height:1; color:#b18d55; margin-top:4px; white-space:nowrap}
+.hb-byte-sum{position:relative; display:flex; align-items:baseline; justify-content:center; gap:8px; margin-top:10px; padding-top:9px; border-top:1px dashed rgba(232,197,131,.2)}
+.hb-byte-bits{font-family:var(--mono,Consolas,monospace); font-size:17px; letter-spacing:.06em; color:#ffe2a8; text-shadow:0 0 14px rgba(255,196,112,.4)}
+.hb-byte-eq{font-family:var(--mono,Consolas,monospace); font-size:11px; color:#a88d60}
+.hb-byte-hex{font-family:var(--mono,Consolas,monospace); font-size:21px; font-weight:700; color:#ffd995; letter-spacing:.02em; text-shadow:0 0 16px rgba(255,196,112,.55)}
+.hb-byte-cap{position:relative; text-align:center; margin-top:5px; font-size:9px; letter-spacing:.14em; color:#a88d60}
+.hb-byte-note{margin:0; font-family:"STSong","SimSun",serif; font-size:15.5px; line-height:1.8; color:#f0dfbd; letter-spacing:.05em; border-left:2px solid rgba(232,197,131,.56); padding-left:12px}
+
+/* page 06 byte art (side pane) */
+.hb-art-pane[data-art="5"]{width:100%; height:100%; align-items:center; justify-content:center}
+.hb-byteart{width:100%; display:flex; flex-direction:column; align-items:center; text-align:center}
+.hb-byteart-k{font-family:var(--mono,Consolas,monospace); font-size:8px; letter-spacing:.24em; color:#a88d60}
+.hb-byteart-hex{font-family:var(--mono,Consolas,monospace); font-size:42px; line-height:1; color:#ffdfa0; letter-spacing:-.01em; margin-top:18px; text-shadow:0 0 28px rgba(255,190,110,.5)}
+.hb-byteart-hex span{color:#ffefc9}
+.hb-byteart-bin{font-family:var(--mono,Consolas,monospace); font-size:10px; letter-spacing:.16em; color:#c9a563; margin-top:10px}
+.hb-byteart-leds{display:flex; gap:5px; margin-top:20px}
+.hb-byteart-leds i{width:8px; height:8px; border-radius:50%; background:radial-gradient(circle at 35% 30%,#fff3d5,#f1c271 55%,#a66b25); box-shadow:0 0 10px rgba(255,200,120,.7)}
+.hb-byteart-rule{width:46px; height:1px; margin-top:20px; background:linear-gradient(90deg,transparent,rgba(232,197,131,.65),transparent)}
+.hb-byteart-foot{margin-top:14px; font-family:var(--mono,Consolas,monospace); font-size:8.5px; letter-spacing:.24em; color:#a88d60}
+
+/* page 07 codes */
+.hb-codes{display:flex; flex-direction:column; gap:8px; margin-top:14px}
+.hb-code{display:flex; align-items:center; gap:12px; padding:10px 12px; border:1px solid rgba(232,197,131,.2); border-radius:9px; background:rgba(12,10,8,.55); cursor:pointer; text-align:left; color:#e8d8bc; transition:all .25s}
+.hb-code:hover{border-color:rgba(255,220,160,.65); background:rgba(232,197,131,.08)}
+.hb-code b{font-family:"STSong","SimSun",serif; font-size:20px; color:#ffe7b8; letter-spacing:.12em; min-width:48px}
+.hb-code span{font-size:11.5px; line-height:1.55; color:#baa989}
+.hb-code em{margin-left:auto; font-family:var(--mono,Consolas,monospace); font-size:9px; font-style:normal; color:#d5ab64; white-space:nowrap}
+
+/* guides on map */
+.hb-guides{position:absolute; inset:0; z-index:4; pointer-events:none; display:none}
+.hb-guides.is-on{display:block}
+.hb-guides .gv{position:absolute; top:0; bottom:0; border-left:1px dashed rgba(255,220,160,.48); box-shadow:0 0 14px rgba(255,205,130,.12)}
+.hb-guides .gv span{position:absolute; top:10px; left:7px; font-family:var(--mono,Consolas,monospace); font-size:9px; letter-spacing:.12em; color:#e8c78b; text-shadow:0 1px 8px #000; white-space:nowrap; background:rgba(8,7,6,.55); padding:2px 6px; border-radius:4px; border:1px solid rgba(232,197,131,.2)}
+.hb-guides .gh{position:absolute; left:0; right:0; border-top:1px dashed rgba(255,220,160,.22)}
+.hb-guides .gphi{position:absolute; right:16px; bottom:14px; font-family:"STSong","SimSun",serif; font-size:28px; color:rgba(255,225,175,.5); letter-spacing:.06em; text-shadow:0 0 20px rgba(255,190,110,.25)}
+
+/* effects */
+.hb-fx-layer{position:absolute; inset:0; z-index:45; pointer-events:none; overflow:hidden}
+.hb-meteor{position:absolute; left:0; top:0; height:2px; border-radius:99px; transform-origin:0 50%; will-change:transform,opacity; background:linear-gradient(90deg,rgba(255,236,196,0) 0%,rgba(255,225,170,.25) 45%,rgba(255,240,210,.92) 87%,#fffbef 100%); box-shadow:0 0 8px rgba(255,226,175,.65)}
+.hb-exploding .pin-planet{opacity:0!important; transition:opacity .1s ease!important}
+.hb-frag{position:fixed; pointer-events:none; z-index:190; object-fit:contain; will-change:transform,opacity; filter:drop-shadow(0 0 10px rgba(255,190,110,.25))}
+.hb-boom-flash{position:fixed; pointer-events:none; z-index:188; border-radius:50%; background:radial-gradient(circle,rgba(255,244,214,.95),rgba(255,196,112,.55) 30%,rgba(255,150,70,0) 70%); will-change:transform,opacity}
+.hb-reassemble .pin-planet{animation:hbReassemble .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes hbReassemble{0%{opacity:0; transform:scale(.45); filter:brightness(2.2) drop-shadow(0 0 26px #ffd38a)} 55%{opacity:1; transform:scale(1.12); filter:brightness(1.5)} 100%{opacity:1; transform:scale(1); filter:none}}
+.hb-flicker .pin-planet{animation:hbFlick .1s steps(2,end) infinite!important}
+.hb-flicker .orbit-warp{animation:hbRingFlick .13s steps(2,end) infinite!important}
+@keyframes hbFlick{0%,100%{opacity:.78; filter:brightness(1.35) saturate(1.15)} 50%{opacity:1; filter:brightness(2.4) saturate(1.35) drop-shadow(0 0 22px rgba(255,214,145,.95))}}
+@keyframes hbRingFlick{0%,100%{border-color:rgba(255,229,180,.66); box-shadow:0 0 12px rgba(255,205,138,.3)}50%{border-color:#fff6df; box-shadow:0 0 22px rgba(255,220,160,1),0 0 40px rgba(255,170,80,.6)}}
+.hb-flicker .bh-stage{animation:hbFlick .09s steps(2,end) infinite!important}
+.hb-flicker .black-hole{filter:drop-shadow(0 0 34px rgba(255,190,110,.8))!important}
+@media (prefers-reduced-motion: reduce){
+  .hb-drawer{transition:none}
+  .hb-page.is-active{animation:none}
+  .hb-sun-rings{animation:none}
+  .hb-flicker .pin-planet,.hb-flicker .orbit-warp,.hb-flicker .bh-stage{animation:none!important}
+}
+@media (max-width: 640px){
+  .hb-book{grid-template-columns:1fr}
+  .hb-book::after{display:none}
+  .hb-side{display:none}
+  .hb-read{padding:22px 20px 18px}
+  .hb-title{font-size:30px}
+  .hb-head{padding:18px 18px 12px}
+  .hb-nav{padding:10px 18px 14px}
+}
+
+/* 12:00 彩蛋批次：太阳 : 地球 = 1 : 0.618（Earth 66 → Sun ≈ 108（20:15 再缩10%）） */
+.c-sun .sun-orb{transform:translateY(-24px) scale(1.174)!important}
+/* 爆炸时星环让位；复位恢复 */
+.hb-exploding .orbit-warp{opacity:0!important;transition:opacity .1s ease!important}
+.hb-toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(12px);z-index:260;padding:10px 18px;border-radius:99px;border:1px solid rgba(255,220,160,.55);
+  background:rgba(13,10,7,.94);color:#ffe9c0;font-size:12.5px;letter-spacing:.05em;box-shadow:0 14px 40px rgba(0,0,0,.55),0 0 26px rgba(232,197,131,.14);
+  opacity:0;pointer-events:none;transition:opacity .35s ease,transform .4s cubic-bezier(.2,.8,.2,1)}
+.hb-toast.is-on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* 2026-12-25 · 8bit / 1byte · 8 颗星球一起闪耀 2 秒 */
+.hb-shine-layer{position:absolute;inset:0;z-index:46;pointer-events:none;overflow:hidden}
+.hb-shine-halo{position:absolute;width:240px;height:240px;margin:-120px 0 0 -120px;border-radius:50%;pointer-events:none;mix-blend-mode:screen;
+ background:radial-gradient(circle,rgba(255,252,238,.97) 0%,rgba(255,237,178,.78) 17%,rgba(255,198,105,.34) 37%,rgba(255,166,75,.10) 58%,rgba(255,150,60,0) 72%);
+ opacity:0;animation:hbShineHalo 2s cubic-bezier(.25,.6,.2,1) both;animation-delay:var(--d,0ms)}
+@keyframes hbShineHalo{0%{opacity:0;transform:scale(.25)}9%{opacity:1;transform:scale(1.05)}20%{opacity:.48;transform:scale(.86)}34%{opacity:.95;transform:scale(1.28)}48%{opacity:.45;transform:scale(1.02)}61%{opacity:1;transform:scale(1.42)}78%{opacity:.55;transform:scale(1.1)}100%{opacity:0;transform:scale(1.65)}}
+.hb-shine-spike{position:absolute;width:var(--len,230px);height:2px;margin:-1px 0 0 calc(var(--len,230px) / -2);pointer-events:none;mix-blend-mode:screen;
+ transform:rotate(var(--a,0deg));transform-origin:50% 50%;
+ background:linear-gradient(90deg,rgba(255,245,215,0) 0%,rgba(255,245,215,.2) 20%,rgba(255,250,235,.95) 48%,#fffdf4 50%,rgba(255,250,235,.95) 52%,rgba(255,245,215,.2) 80%,rgba(255,245,215,0) 100%);
+ filter:drop-shadow(0 0 5px rgba(255,225,160,.95));opacity:0;animation:hbShineSpike 2s cubic-bezier(.25,.6,.2,1) both;animation-delay:var(--d,0ms)}
+@keyframes hbShineSpike{0%{opacity:0;transform:rotate(var(--a,0deg)) scaleX(.05)}10%{opacity:1;transform:rotate(var(--a,0deg)) scaleX(1.08)}24%{opacity:.45;transform:rotate(var(--a,0deg)) scaleX(.82)}40%{opacity:.95;transform:rotate(var(--a,0deg)) scaleX(1.2)}58%{opacity:.5;transform:rotate(var(--a,0deg)) scaleX(.95)}70%{opacity:1;transform:rotate(var(--a,0deg)) scaleX(1.25)}100%{opacity:0;transform:rotate(var(--a,0deg)) scaleX(1.45)}}
+.hb-shining .pin-planet{animation:hbShinePlanet 2s cubic-bezier(.25,.6,.2,1) both!important}
+@keyframes hbShinePlanet{0%,100%{filter:brightness(1) drop-shadow(0 9px 22px rgba(0,0,0,.72))}10%{filter:brightness(2.1) saturate(1.2) drop-shadow(0 0 22px rgba(255,240,200,.98)) drop-shadow(0 0 48px rgba(255,196,110,.75))}25%{filter:brightness(1.35) saturate(1.1) drop-shadow(0 0 12px rgba(255,220,160,.55))}40%{filter:brightness(2.35) saturate(1.25) drop-shadow(0 0 28px rgba(255,246,210,1)) drop-shadow(0 0 60px rgba(255,190,95,.8))}58%{filter:brightness(1.45) saturate(1.1) drop-shadow(0 0 14px rgba(255,220,160,.6))}72%{filter:brightness(2.15) saturate(1.2) drop-shadow(0 0 24px rgba(255,240,200,.98)) drop-shadow(0 0 50px rgba(255,196,110,.7))}}
+@media (prefers-reduced-motion: reduce){.hb-shine-halo,.hb-shine-spike,.hb-shining .pin-planet{animation:none!important}.hb-shine-halo{opacity:.85!important}.hb-shine-spike{opacity:.7!important}}
