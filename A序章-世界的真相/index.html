@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>世界的真相，写在最开始的话 · 入行之前 · 开学第一课</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#040303;overflow:hidden;color:#f4ead6;font-family:"Microsoft YaHei","PingFang SC",sans-serif}
+.wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+.stage{width:1920px;height:1080px;position:relative;transform-origin:center center;background:#070605;overflow:hidden;flex:none}
+.slide{position:absolute;inset:0;padding:62px 96px 58px;display:none;flex-direction:column;
+  background:
+    radial-gradient(70% 80% at 82% 16%,rgba(224,177,95,.10),transparent 62%),
+    radial-gradient(60% 70% at 8% 88%,rgba(60,90,120,.12),transparent 68%),
+    linear-gradient(155deg,#0b0907 0%,#070605 55%,#040303 100%);}
+.slide.on{display:flex}
+.slide.cover{background:linear-gradient(90deg,rgba(5,4,3,.92) 0%,rgba(5,4,3,.72) 42%,rgba(5,4,3,.2) 72%,rgba(5,4,3,.42) 100%),url(assets/carina.jpg) center/cover no-repeat}
+.slide.end{background:linear-gradient(90deg,rgba(5,4,3,.94) 0%,rgba(5,4,3,.78) 46%,rgba(5,4,3,.35) 100%),url(assets/carina.jpg) 66% center/cover no-repeat}
+.hd{display:flex;align-items:center;justify-content:space-between;flex:none;height:44px}
+.brand{display:flex;align-items:center;gap:11px}
+.brand img{width:38px;height:38px}
+.brand b{display:block;font-family:"STSong","Songti SC",serif;font-size:19px;letter-spacing:.12em;color:#f4ead6}
+.brand span{display:block;font-family:Consolas,monospace;font-size:8px;letter-spacing:.15em;color:#a99b83;margin-top:3px}
+.hd .mark{font-family:Consolas,monospace;font-size:12px;letter-spacing:.18em;color:#c9a35a;display:flex;align-items:center;gap:10px}
+.hd .mark:before{content:"";width:26px;height:1px;background:#c9a35a}
+.content{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center}
+.ft{flex:none;display:flex;justify-content:space-between;align-items:center;font-family:Consolas,monospace;font-size:11px;letter-spacing:.08em;color:#9d8d76;border-top:1px solid rgba(224,177,95,.14);padding-top:16px;margin-top:0}
+.ft b{color:#e0b15f;font-weight:400}
+.kicker{font-family:Consolas,monospace;font-size:15px;letter-spacing:.2em;color:#e0b15f;display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.kicker:before{content:"";width:32px;height:1px;background:#e0b15f}
+h1{font-family:"STSong","Songti SC",serif;font-size:156px;line-height:1.05;letter-spacing:.08em;font-weight:900;color:#fff6e2;margin:0 0 8px;text-shadow:0 12px 60px rgba(0,0,0,.7)}
+h1 em{font-style:normal;color:#ffd99a}
+h2{font-family:"STSong","Songti SC",serif;font-size:62px;line-height:1.24;letter-spacing:.04em;font-weight:900;color:#fff6e2;margin:0}
+h2 em{font-style:normal;color:#ffd99a}
+h2 .ne{color:#e58d6a;font-family:Georgia,serif;letter-spacing:0;padding:0 6px}
+.en{font-family:Consolas,monospace;font-size:13px;letter-spacing:.24em;color:#c9b68f;margin:18px 0 0}
+.lead{font-size:24px;line-height:1.7;color:#e4d6bd;margin-top:20px;max-width:1300px}
+.lead b{color:#fff1d0}
+.bigquote{font-family:"STSong","Songti SC",serif;font-size:38px;line-height:1.55;color:#ffe6b8;margin-top:26px;padding-left:26px;border-left:2px solid #e0b15f;letter-spacing:.02em}
+.bottomline{font-size:23px;line-height:1.65;color:#e8d9bd;margin-top:28px}
+.bottomline b{color:#ffdca0}
+.cover .content{justify-content:center;padding-bottom:20px}
+.cover .lead{font-size:27px;margin-top:14px}
+.cover .bigquote{font-size:31px;margin-top:38px;border-left:0;padding-left:0;color:#f4d9ad}
+.cover .bigquote:before{content:"“";font-family:Georgia,serif;font-size:70px;color:#e0b15f;line-height:0;vertical-align:-22px;margin-right:8px}
+.cover .bigquote:after{content:"”";font-family:Georgia,serif;font-size:70px;color:#e0b15f;line-height:0;vertical-align:-30px;margin-left:8px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:28px}
+.card3{background:rgba(16,13,10,.72);border:1px solid rgba(224,177,95,.2);border-radius:14px;padding:26px 28px 24px;min-height:238px;position:relative}
+.card3 .no{font-family:Consolas,monospace;font-size:13px;letter-spacing:.14em;color:#e0b15f}
+.card3 h3{font-family:"STSong","Songti SC",serif;font-size:34px;margin:12px 0 10px;color:#f9f0dd;letter-spacing:.04em}
+.card3 p{font-size:19px;line-height:1.75;color:#cbbba2;margin:0}
+.card3 p b{color:#f4ead6}
+.stops{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:30px}
+.stop{border-top:1px solid rgba(224,177,95,.35);padding-top:18px}
+.stop .yr{font-family:Consolas,monospace;font-size:12px;letter-spacing:.12em;color:#c9a35a}
+.stop h3{font-family:"STSong","Songti SC",serif;font-size:42px;margin:8px 0 8px;color:#ffe4b5}
+.stop p{font-size:18px;line-height:1.65;color:#cbbba2;margin:0}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:26px}
+.cmp{border:1px solid rgba(224,177,95,.2);background:rgba(14,12,9,.72);border-radius:14px;padding:24px 28px}
+.cmp h3{font-family:"STSong","Songti SC",serif;font-size:27px;margin:0 0 12px;color:#f5e7ce}
+.cmp.know h3{color:#b8c7d6}
+.cmp.unknow{border-color:rgba(229,141,106,.4);background:rgba(28,14,10,.6)}
+.cmp.unknow h3{color:#ffc7ad}
+.cmp ul{margin:0;padding:0;list-style:none}
+.cmp li{font-size:20px;line-height:1.75;color:#cbbba2;padding:7px 0 7px 18px;position:relative}
+.cmp li:before{content:"";position:absolute;left:0;top:17px;width:6px;height:6px;border-radius:50%;background:#e0b15f}
+.cmp.unknow li:before{background:#e58d6a}
+.cmp li b{color:#f6eedb}
+.pay{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:30px}
+.paycard{background:rgba(14,12,9,.74);border:1px solid rgba(224,177,95,.2);border-radius:14px;padding:24px 26px;position:relative;overflow:hidden}
+.paycard.hot{border-color:rgba(255,212,140,.62);background:linear-gradient(160deg,rgba(48,32,14,.78),rgba(16,12,8,.8))}
+.paycard .role{font-size:18px;letter-spacing:.08em;color:#d9c9ad}
+.paycard .num{font-family:"STSong","Songti SC",serif;font-size:58px;color:#ffe0a6;line-height:1.2;margin:8px 0 4px}
+.paycard .num small{font-size:20px;color:#c9a35a;margin-left:4px}
+.paycard .what{font-size:17px;color:#e6d8be;line-height:1.6;margin-bottom:10px}
+.paycard .need{font-size:15px;color:#b9a98e;border-top:1px dashed rgba(224,177,95,.2);padding-top:10px;line-height:1.6}
+.paycard .tag{position:absolute;right:18px;top:16px;font-family:Consolas,monospace;font-size:10px;letter-spacing:.1em;color:#e0b15f;border:1px solid rgba(224,177,95,.35);padding:3px 7px;border-radius:999px}
+.reasons{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:28px}
+.reason{border-left:2px solid rgba(224,177,95,.55);padding:6px 0 6px 22px}
+.reason p{font-family:"STSong","Songti SC",serif;font-size:29px;line-height:1.5;color:#f5e6ca;margin:0}
+.rules{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:24px}
+.rule{border:1px solid rgba(224,177,95,.22);border-radius:10px;padding:16px 18px;background:rgba(14,12,9,.65)}
+.rule b{display:block;font-family:"STSong","Songti SC",serif;font-size:27px;color:#ffe2ac}
+.rule span{display:block;font-size:16px;color:#cbbba2;margin-top:6px;line-height:1.5}
+.timeline{display:flex;align-items:stretch;gap:0;margin-top:28px}
+.tl{flex:1;position:relative;padding:20px 20px 0 0;border-top:1px solid rgba(224,177,95,.35);margin-top:14px}
+.tl:before{content:"";position:absolute;left:0;top:-5px;width:9px;height:9px;border-radius:50%;background:#e0b15f;box-shadow:0 0 14px rgba(224,177,95,.6)}
+.tl .age{font-family:Consolas,monospace;font-size:12px;letter-spacing:.08em;color:#c9a35a}
+.tl h3{font-family:"STSong","Songti SC",serif;font-size:29px;margin:8px 0 6px;color:#f7ead2}
+.tl p{font-size:16px;color:#b8a98f;line-height:1.55;margin:0}
+.verbs{display:flex;align-items:center;gap:12px;margin-top:28px;flex-wrap:wrap}
+.verb{font-family:"STSong","Songti SC",serif;font-size:36px;color:#ffe4b5;border:1px solid rgba(224,177,95,.32);border-radius:10px;padding:12px 26px;background:rgba(14,12,9,.6)}
+.arrow{color:#c9a35a;font-family:Georgia,serif;font-size:30px}
+.three.tall .card3{min-height:270px}
+.card3 .icon{font-family:Georgia,serif;font-size:42px;color:#e0b15f;line-height:1}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:26px}
+.step{background:rgba(14,12,9,.7);border:1px solid rgba(224,177,95,.2);border-radius:12px;padding:20px 18px;min-height:222px}
+.step .n{font-family:Consolas,monospace;font-size:12px;color:#e0b15f;letter-spacing:.12em}
+.step h3{font-family:"STSong","Songti SC",serif;font-size:40px;color:#ffe4b5;margin:8px 0 10px}
+.step p{font-size:17px;line-height:1.65;color:#cbbba2;margin:0}
+.q4{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}
+.q{border:1px solid rgba(224,177,95,.22);border-radius:12px;padding:20px 24px;background:rgba(14,12,9,.68);display:flex;gap:16px;align-items:flex-start}
+.q .no{font-family:Consolas,monospace;font-size:13px;color:#e0b15f;padding-top:4px}
+.q p{font-family:"STSong","Songti SC",serif;font-size:28px;line-height:1.45;color:#f6ead4;margin:0}
+.path{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:28px;font-family:"STSong","Songti SC",serif;font-size:27px;color:#f1dfc2}
+.path b{color:#ffdca0;font-weight:400;border-bottom:1px solid rgba(224,177,95,.35);padding-bottom:4px}
+.path span{color:#c9a35a;font-family:Georgia,serif}
+.end .bigquote{font-size:34px}
+.end .lead{font-size:30px;line-height:1.7}
+.nav{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:8px;background:rgba(8,7,5,.82);border:1px solid rgba(224,177,95,.24);border-radius:999px;padding:7px 9px;backdrop-filter:blur(14px)}
+.back{position:fixed;right:28px;bottom:28px;z-index:21;display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 15px;border:1px solid rgba(224,177,95,.34);border-radius:999px;background:rgba(8,7,5,.82);color:#e8d6b4;font-family:"Microsoft YaHei",sans-serif;font-size:12px;letter-spacing:.05em;text-decoration:none;backdrop-filter:blur(14px);transition:.2s}
+.back:hover{border-color:#f2d79e;color:#fff5df;background:rgba(34,24,14,.9)}
+.nav button{width:38px;height:38px;border:1px solid rgba(224,177,95,.28);border-radius:50%;background:transparent;color:#e0b15f;font-size:16px;cursor:pointer;transition:.2s}
+.nav button:hover{background:rgba(224,177,95,.12);border-color:rgba(255,226,170,.65)}
+.nav .count{font-family:Consolas,monospace;font-size:12px;letter-spacing:.12em;color:#d9cbb2;padding:0 8px;min-width:74px;text-align:center}
+.nav .progress{width:112px;height:2px;background:rgba(224,177,95,.18);border-radius:2px;overflow:hidden;margin:0 4px}
+.nav .progress i{display:block;height:100%;background:#e0b15f;width:8.3%;transition:width .3s}
+body.clean .nav{display:none}
+body.clean .back{display:none}
+body.embed .back{display:none}
+body.clean .wrap{display:block}
+body.clean .stage{transform:none!important}
+@media (max-width:900px){.nav .progress{display:none}}
+
+/* ===== V2 提亮：底图用 Carina + 暖金；卡片/文字整体提亮 ===== */
+html,body{background:#120c08!important}
+.stage{background:#140e0a!important}
+.slide{background:
+  radial-gradient(78% 90% at 84% 10%,rgba(255,196,125,.3),transparent 64%),
+  radial-gradient(60% 70% at 6% 92%,rgba(110,165,220,.17),transparent 68%),
+  linear-gradient(150deg,rgba(58,38,23,.54) 0%,rgba(34,23,15,.64) 52%,rgba(18,12,8,.74) 100%),
+  url(assets/carina.jpg) center/cover no-repeat!important}
+.slide.cover{background:linear-gradient(90deg,rgba(7,5,3,.84) 0%,rgba(7,5,3,.58) 42%,rgba(7,5,3,.16) 72%,rgba(7,5,3,.32) 100%),url(assets/carina.jpg) center/cover no-repeat!important}
+.slide.end{background:linear-gradient(90deg,rgba(7,5,3,.88) 0%,rgba(7,5,3,.64) 46%,rgba(7,5,3,.22) 100%),url(assets/carina.jpg) 66% center/cover no-repeat!important}
+h2{color:#fff8ea!important;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.lead{color:#f6ead5!important}
+.card3{background:rgba(36,25,16,.78)!important;border-color:rgba(255,218,166,.36)!important}
+.cmp{background:rgba(34,24,15,.78)!important;border-color:rgba(255,218,166,.32)!important}
+.cmp.unknow{background:rgba(52,27,15,.72)!important;border-color:rgba(255,175,133,.58)!important}
+.paycard{background:rgba(34,24,15,.82)!important;border-color:rgba(255,218,166,.32)!important}
+.paycard.hot{background:linear-gradient(160deg,rgba(86,56,24,.88),rgba(30,20,11,.86))!important}
+.rule,.q,.step{background:rgba(34,24,15,.76)!important;border-color:rgba(255,218,166,.3)!important}
+.card3 p,.cmp li,.paycard .what,.rule span,.step p,.tl p,.paycard .need{color:#f1e4cd!important}
+.card3 p b,.cmp li b{color:#fff7e8!important}
+.bottomline{color:#f5e9d5!important}
+.bigquote{color:#ffedc9!important;border-left-color:#f0c373}
+.nav,.back{background:rgba(18,12,8,.92)!important}
+.ft{color:#cbbba2!important;border-top-color:rgba(255,218,166,.2)!important}
+
+/* ===== V3 大屏可读性（2026-12-18）：正文/标签/页眉页脚整体放大，保留暗金版式 ===== */
+.brand img{width:42px;height:42px}
+.hd{height:50px}
+.brand b{font-size:23px}
+.brand span{font-size:11px;letter-spacing:.1em}
+.hd .mark{font-size:16px}
+.ft{font-size:15px;letter-spacing:.06em;padding-top:15px}
+.kicker{font-size:18px;margin-bottom:16px}
+.en{font-size:16px;margin-top:16px}
+h2{font-size:64px}
+.lead{font-size:27px;line-height:1.66;margin-top:18px}
+.bigquote{font-size:40px;line-height:1.5;margin-top:24px}
+.bottomline{font-size:27px;line-height:1.55;margin-top:24px}
+.cover .lead{font-size:30px}
+.cover .bigquote{font-size:35px;margin-top:32px}
+.three{gap:22px;margin-top:26px}
+.card3{padding:26px 28px 24px;min-height:250px}
+.card3 .no{font-size:16px}
+.card3 h3{font-size:38px;margin:10px 0 8px}
+.card3 p{font-size:22px;line-height:1.66}
+.three.tall .card3{min-height:280px}
+.compare{gap:24px;margin-top:24px}
+.cmp{padding:24px 28px}
+.cmp h3{font-size:30px;margin:0 0 10px}
+.cmp li{font-size:22px;line-height:1.66;padding:6px 0 6px 20px}
+.cmp li:before{top:16px}
+.paycard{padding:24px 26px}
+.paycard .role{font-size:22px}
+.paycard .num{font-size:64px}
+.paycard .num small{font-size:22px}
+.paycard .what{font-size:21px;line-height:1.55}
+.paycard .need{font-size:19px;line-height:1.55;padding-top:9px}
+.paycard .tag{font-size:13px;padding:3px 8px}
+.reasons{gap:22px;margin-top:26px}
+.reason p{font-size:31px;line-height:1.46}
+.rule{padding:17px 18px}
+.rule b{font-size:30px}
+.rule span{font-size:19px;line-height:1.45}
+.stops{gap:20px;margin-top:28px}
+.stop .yr{font-size:15px}
+.stop h3{font-size:44px}
+.stop p{font-size:21px;line-height:1.58}
+.timeline{margin-top:26px}
+.tl .age{font-size:15px}
+.tl h3{font-size:32px;margin:8px 0 6px}
+.tl p{font-size:19px;line-height:1.5}
+.verb{font-size:38px;padding:11px 24px}
+.arrow{font-size:32px}
+.steps{gap:12px;margin-top:24px}
+.step{padding:20px 17px;min-height:245px}
+.step .n{font-size:15px}
+.step h3{font-size:42px;margin:8px 0 8px}
+.step p{font-size:20px;line-height:1.6}
+.q4{gap:18px;margin-top:26px}
+.q{padding:20px 22px}
+.q .no{font-size:17px}
+.q p{font-size:30px;line-height:1.4}
+.path{font-size:29px;margin-top:26px}
+.end .bigquote{font-size:38px}
+.end .lead{font-size:34px}
+.nav{padding:8px 10px}
+.nav button{width:40px;height:40px;font-size:18px}
+.nav .count{font-size:15px;min-width:84px}
+.nav .progress{width:112px}
+.back{font-size:15px;height:42px;padding:0 16px}
+
+
+/* ===== V3.1 大屏可读性再上调（2026-12-18）：正文 24 / 标签 16-18 / 页脚 16 ===== */
+.brand span{font-size:12px}
+.hd .mark{font-size:17px}
+.ft{font-size:16px}
+.kicker{font-size:19px}
+.en{font-size:17px}
+.lead{font-size:28px}
+.bigquote{font-size:42px}
+.bottomline{font-size:28px}
+.card3 .no{font-size:17px}
+.card3 h3{font-size:40px}
+.card3 p{font-size:24px;line-height:1.62}
+.cmp h3{font-size:32px}
+.cmp li{font-size:24px;line-height:1.62}
+.paycard .role{font-size:23px}
+.paycard .num{font-size:66px}
+.paycard .what{font-size:23px;line-height:1.5}
+.paycard .need{font-size:21px;line-height:1.5}
+.paycard .tag{font-size:15px}
+.reason p{font-size:34px;line-height:1.42}
+.rule b{font-size:32px}
+.rule span{font-size:21px;line-height:1.42}
+.stop .yr{font-size:16px}
+.stop h3{font-size:46px}
+.stop p{font-size:23px;line-height:1.55}
+.tl .age{font-size:16px}
+.tl h3{font-size:34px}
+.tl p{font-size:21px;line-height:1.48}
+.verb{font-size:40px}
+.arrow{font-size:34px}
+.step .n{font-size:16px}
+.step h3{font-size:44px}
+.step p{font-size:22px;line-height:1.55}
+.q .no{font-size:18px}
+.q p{font-size:32px}
+.path{font-size:30px}
+.end .bigquote{font-size:40px}
+
+
+/* ===== p14 五步卡：横向给足，避免「题。」孤字；字号 21 保持可读 ===== */
+.slide.stepslide{padding-left:84px;padding-right:84px}
+.stepslide .steps{gap:10px}
+.stepslide .step{padding:20px 12px}
+.stepslide .step p{font-size:21px;line-height:1.55}
+
+
+/* ===== 卡片正文微调：23px + 横向 24，避免「沉/默」「反/馈」孤字 ===== */
+.card3{padding:26px 24px 24px}
+.card3 p{font-size:23px;line-height:1.64}
+
+</style>
+</head>
+<body>
+<div class="wrap"><div class="stage" id="stage">
+
+  <section class="slide cover on">
+    <div class="hd">
+      <div class="brand"><img src="assets/logo-mark.svg" alt="心火"><div><b>正心工控 · 知途</b><span>ZHENGXIN INDUSTRIAL AUTOMATION / ZHITU ATLAS</span></div></div>
+      <div class="mark">序章 / 入行之前</div>
+    </div>
+    <div class="content">
+      <div class="kicker">写在最开始的话 · 哲学入门 / THE FIRST LESSON</div>
+      <h1>世界的<em>真相</em></h1>
+      <div class="en">THE WORLD AS IT IS · BEFORE YOU ENTER THE INDUSTRY</div>
+      <div class="lead">先破幻觉，再立心智，最后定行动。</div>
+      <div class="bigquote">太阳是天上的一粒火种；<br>火种是人间的一颗太阳。</div>
+    </div>
+    <div class="ft"><span>正心工控 · 知途 / 主讲：满工（满再正） / 2026.12</span><span><b>01</b> / 12</span></div>
+  </section><section class="slide">
+    <div class="hd"><div class="brand"><img src="assets/logo-mark.svg" alt="心火"><div><b>正心工控 · 知途</b><span>ZHENGXIN INDUSTRIAL AUTOMATION / ZHITU ATLAS</span></div></div><div class="mark">世界的真相 / 开场</div></div>
+    <div class="content">
+      <div class="kicker">开场 / 顺序不能反</div>
+      <h2>先破幻觉，再立心智，<em>最后定行动。</em></h2>
+      <div class="three">
+        <div class="card3"><div class="no">01 / 破</div><h3>破幻觉</h3><p>看透“速成”和“暴富”的幻觉。<br>行业不按年限分层，<b>按会不会调试分层</b>。</p></div>
+        <div class="card3"><div class="no">02 / 立</div><h3>立心智</h3><p>以身为弱者而骄傲。<br>把软肋变成理由，<b>极度清醒、坚韧</b>地走进现场。</p></div>
+        <div class="card3"><div class="no">03 / 定</div><h3>定行动</h3><p>知道 ≠ 理解；自学是第一性原理。<br><b>想清楚，再入行</b>；入行，就认真走。</p></div>
+      </div>
+      <div class="bottomline">这不是技术课。这是你入行之前的<b>第一次校准</b>。</div>
+    </div>
+    <div class="ft"><span>世界的真相 / 先破 · 再立 · 后定</span><span><b>02</b> / 12</span></div>
+  </section><section class="slide">
+    <div class="hd"><div class="brand"><img src="assets/logo-mark.svg" alt="心火"><div><b>正心工控 · 知途</b><span>ZHENGXIN INDUSTRIAL AUTOMATION / ZHITU ATLAS</span></div></div><div class="mark">世界的真相 / 火种</div></div>
+    <div class="content">
+      <div class="kicker">从火到电 / 从猿到人</div>
+      <h2>火，让猿变成人。</h2>
+      <div class="lead">人类第一次用火，是第一次把太阳握在手里。<br>蒸汽机、电气、自动化，都是火种的延伸。</div>
+      <div class="stops">
+        <div class="stop"><div class="yr">THE FIRST EMBER</div><h3>火</h3><p>把太阳握进手里。</p></div>
+        <div class="stop"><div class="yr">STEAM / 18C</div><h3>蒸汽机</h3><p>把火装进机器。</p></div>
+        <div class="stop"><div class="yr">ELECTRICITY / 19C</div><h3>电气</h3><p>把火变成电。</p></div>
+        <div class="stop"><div class="yr">AUTOMATION / NOW</div><h3>自动化</h3><p>让火种听话。</p></div>
+      </div>
+      <div class="bottomline"><b>工控自动化，是让火种听话；你入行，是接过火种。</b></div>
+    </div>
+    <div class="ft"><span>世界的真相 / 火种</span><span><b>03</b> / 12</span></div>
+  </section><section class="slide">
+    <div class="hd"><div class="brand"><img src="assets/logo-mark.svg" alt="心火"><div><b>正心工控 · 知途</b><span>ZHENGXIN INDUSTRIAL AUTOMATION / ZHITU ATLAS</span></div></div><div class="mark">世界的真相 / 认知</div></div>
+    <div class="content">
+      <div class="kicker">第一道真相 / 认知</div>
+      <h2>知道 <span class="ne">≠</span> 理解</h2>
+      <div class="bigquote">“知道同理解，是两回事。”</div>
+      <div class="compare">
+        <div class="cmp know"><h3>你知道的</h3><ul><li>刷过几个视频，听过“这行苦”</li><li>背过几条指令，以为交了钱、熬了夜就能月入过万</li><li>把“知道”当成“我已经准备好吃苦”</li></ul></div>
+        <div class="cmp unknow"><h3>你还没理解的</h3><ul><li>凌晨三点的无尘车间，几百万的设备突然报警</li><li>万用表翻烂也找不到虚接点，整条产线停摆</li><li>甲方在背后指着你的鼻子，老板要扣三个月工资</li></ul></div>
+      </div>
+      <div class="bottomline">认为“努力就能成功”，也是一种傲慢。<b>你是真的努力，还是在假装努力？</b></div>
+    </div>
+    <div class="ft"><span>世界的真相 / 认知</span><span><b>04</b> / 12</span></div>
+  </section><section class="slide">
+    <div class="hd"><div class="brand"><img src="assets/logo-mark.svg" alt="心火"><div><b>正心工控 · 知途</b><span>ZHENGXIN INDUSTRIAL AUTOMATION / ZHITU ATLAS</span></div></div><div class="mark">世界的真相 / 金字塔</div></div>
+    <div class="content">
+      <div class="kicker">第二道真相 / 行业的金字塔</div>
+      <h2>用“工程师”的头部故事，<em>喂养你“电工”的尾部现实。</em></h2>
+      <div class="compare">
+        <div class="cmp"><h3>行业的三层</h3><ul>
+          <li><b>头部</b>（极少数）：工程师 · 技术专家——讲成功故事</li>
+          <li><b>腰部</b>（一部分）：调试员 · 助理——听着故事做梦想</li>
+          <li><b>尾部</b>（大多数）：电工 · 接线工 · 外派杂活——在系统里沉默</li>
+        </ul></div>
+        <div class="cmp unknow"><h3>收割公式</h3><ul>
+          <li><b>贩卖焦虑 ＋ 制造幻想</b></li>
+          <li><b>＝ 收割钱财 ＋ 幻想破灭</b></li>
+          <li>“速成班”“包就业”不是市场失灵，是精准服务你的焦虑</li>
+          <li>只教真本事，不卖假希望</li>
+        </ul></div>
+      </div>
+      <div class="bigquote">“最难沟通的，不是没有文化的人，<br>而是那些满脑子都被灌输了标准答案的人。”</div>
+      <div class="bottomline">满脑子“交了钱就能月入过万”的，<b>现在就可以出门左转。</b></div>
+    </div>
+    <div class="ft"><span>世界的真相 / 金字塔</span><span><b>00</b> / 17</span></div>
+  </section><section class="slide">
+    <div class="hd"><div class="brand"><img src="assets/logo-mark.svg" alt="心火"><div><b>正心工控 · 知途</b><span>ZHENGXIN INDUSTRIAL AUTOMATION / ZHITU ATLAS</span></div></div><div class="mark">世界的真相 / 价格</div></div>
+    <div class="content">
+      <div class="kicker">第二道真相 / 价格 · 口径：0.0.6 三个岗位看清未来</div>
+      <h2>行业不按年限分层，<br><em>按会不会调试分层。</em></h2>
+      <div class="pay">
+        <div class="paycard"><div class="role">装配电工</div><div class="num">6–8<small>K</small></div><div class="what">配盘、接线、按图施工</div><div class="need">看懂图纸 / 会用工具</div></div>
+        <div class="paycard hot"><span class="tag">分水岭</span><div class="role">调试员</div><div class="num">8–12<small>K</small></div><div class="what">跟线、点动、对 IO、排故</div><div class="need">会编程 / 会通信 / 敢上手</div></div>
+        <div class="paycard"><div class="role">电气工程师</div><div class="num">12–18<small>K</small></div><div class="what">选型、出图、带项目、验收</div><div class="need">懂工艺 / 能独立负责项目</div></div>
+      </div>
+      <div class="bottomline">装配干三年不学调试，还是装配的价；<b>调试干一年能独立带项目，就是工程师的价。</b><br>电气不速成，想清楚再入行。</div>
+    </div>
+    <div class="ft"><span>世界的真相 / 价格</span><span><b>05</b> / 12</span></div>
+  </section><section class="slide">
+    <div class="hd"><div class="brand"><img src="assets/logo-mark.svg" alt="心火"><div><b>正心工控 · 知途</b><span>ZHENGXIN INDUSTRIAL AUTOMATION / ZHITU ATLAS</span></div></div><div class="mark">世界的真相 / 生存</div></div>
+    <div class="content">
+      <div class="kicker">第三道真相 / 生存</div>
+      <h2><em>以身为弱者而骄傲。</em></h2>
+      <div class="bigquote">“人类能够在这个世界战斗并生存下来，是因为我们是弱者。<br>强者磨利爪牙，弱者拼搏智慧——<br>正因为生来什么都没有，因此我们能拥有一切。”</div>
+      <div class="lead">因为“胆小”，我们才拥有逃离恐惧的智慧；<br>因为害怕被淘汰，我们才拥有学习和积累经验的智慧。</div>
+      <div class="bottomline">我们将像个弱者一样活着，像个弱者一样战斗，<b>而且像个弱者一样消灭强者。</b></div>
+    </div>
+    <div class="ft"><span>世界的真相 / 生存</span><span><b>00</b> / 17</span></div>
+  </section><section class="slide">
+    <div class="hd"><div class="brand"><img src="assets/logo-mark.svg" alt="心火"><div><b>正心工控 · 知途</b><span>ZHENGXIN INDUSTRIAL AUTOMATION / ZHITU ATLAS</span></div></div><div class="mark">世界的真相 / 梦想与极限</div></div>
+    <div class="content">
+      <div class="kicker">第四道真相 / 梦想与极限</div>
+      <h2>你已经察觉到自己<em>能力的上限了吗？</em></h2>
+      <div class="compare">
+        <div class="cmp"><h3>关于梦想</h3><ul>
+          <li>有梦想的人，不会去嘲笑另一个人的梦想</li>
+          <li>所有嘲笑的背后，其实都暗含着恐惧</li>
+          <li>尼采：“对待生命，你不妨大胆一点，因为我们始终要失去它。”</li>
+        </ul></div>
+        <div class="cmp know"><h3>关于极限</h3><ul>
+          <li>底子差，不等于学不会</li>
+          <li>技术、体能、意志，哪一项都还没有完全定型</li>
+          <li>“不可能踏上天才的阶梯”，等尽了自己最大的努力再说</li>
+        </ul></div>
+      </div>
+      <div class="bigquote">“才华是可以栽培开花的，灵感是可以严磨雕琢的——<br>你所看见的，只是历史上那些人的极限，不是我们的。”</div>
+      <div class="bottomline">努力，是为了让自己在这个残酷的世界里，<b>留有一点余地。</b></div>
+    </div>
+    <div class="ft"><span>世界的真相 / 梦想与极限</span><span><b>00</b> / 17</span></div>
+  </section><section class="slide">
+    <div class="hd"><div class="brand"><img src="assets/logo-mark.svg" alt="心火"><div><b>正心工控 · 知途</b><span>ZHENGXIN INDUSTRIAL AUTOMATION / ZHITU ATLAS</span></div></div><div class="mark">世界的真相 / 偏见与思考</div></div>
+    <div class="content">
+      <div class="kicker">第五道真相 / 偏见、自信与思考</div>
+      <h2>他人即地狱；<em>但他人，也是我。</em></h2>
+      <div class="three">
+        <div class="card3"><div class="no">01 / 偏见与经历</div><h3>多数派，不等于正确</h3><p>能够理解并改变世界的人，常常在庸俗中沉默。<br>听过的不属于我们，<b>自己经历过的才算人生</b>。</p></div>
+        <div class="card3"><div class="no">02 / 自信</div><h3>自信从何而来</h3><p>源头上由你自身创造，方向上借他人目光反馈。<br><b>只有真正看透自己，才能看清他人。</b></p></div>
+        <div class="card3"><div class="no">03 / 思考</div><h3>何时才算真正死亡</h3><p>不是放弃生命，也不是被人遗忘——<br>而是<b>放弃了思考</b>的时候。</p></div>
+      </div>
+      <div class="bigquote">“他人是我，是另一个我，是我所不是的人。” —— 萨特</div>
+      <div class="bottomline">所有行动都是自我中心的，<b>利益才是驱动人们的力量</b>；残酷，却异常真实。</div>
+    </div>
+    <div class="ft"><span>世界的真相 / 偏见与思考</span><span><b>00</b> / 17</span></div>
+  </section><section class="slide">
+    <div class="hd"><div class="brand"><img src="assets/logo-mark.svg" alt="心火"><div><b>正心工控 · 知途</b><span>ZHENGXIN INDUSTRIAL AUTOMATION / ZHITU ATLAS</span></div></div><div class="mark">世界的真相 / 家庭与责任</div></div>
+    <div class="content">
+      <div class="kicker">第六道真相 / 家庭与责任</div>
+      <h2>软肋，<em>也是你强大起来的理由。</em></h2>
+      <div class="lead">技术不会骗人，工业现场的代码最真实。<br>先正视你对金钱的渴望、对底层的恐惧、对技术从零开始的敬畏。</div>
+      <div class="reasons">
+        <div class="reason"><p>为了生病的老父亲。</p></div>
+        <div class="reason"><p>为了还没出生的孩子。</p></div>
+        <div class="reason"><p>为了不再因为几块钱，<br>在菜市场跟人争吵的尊严。</p></div>
+      </div>
+      <div class="bigquote">“人一旦有了感情，就有了软肋，然后便脆弱得不堪一击——<br>同时也给了你强大起来的理由。”</div>
+      <div class="bottomline">“正视内心深处的丑陋后，<b>才能发现更深处的美好。</b>”</div>
+    </div>
+    <div class="ft"><span>世界的真相 / 家庭与责任</span><span><b>00</b> / 17</span></div>
+  </section><section class="slide">
+    <div class="hd"><div class="brand"><img src="assets/logo-mark.svg" alt="心火"><div><b>正心工控 · 知途</b><span>ZHENGXIN INDUSTRIAL AUTOMATION / ZHITU ATLAS</span></div></div><div class="mark">世界的真相 / 自己</div></div>
+    <div class="content">
+      <div class="kicker">第四道真相 / 自己</div>
+      <h2>18 岁那一夜，<em>把自己逼入绝境。</em></h2>
+      <div class="lead">中职三年级，市赛没出线。那晚我没有哭，坐在桌前，想了一夜。<br>我也傲慢、也急躁、也常说到做不到。所以我给自己定了死规矩：</div>
+      <div class="rules">
+        <div class="rule"><b>5:00</b><span>起床</span></div>
+        <div class="rule"><b>每天</b><span>健身</span></div>
+        <div class="rule"><b>每天</b><span>记账</span></div>
+        <div class="rule"><b>每天</b><span>复盘写日记</span></div>
+        <div class="rule"><b>一周</b><span>读两本书</span></div>
+      </div>
+      <div class="timeline">
+        <div class="tl"><div class="age">18 岁</div><h3>市赛没出线</h3><p>坐在桌前，想了一夜</p></div>
+        <div class="tl"><div class="age">起点</div><h3>大专 · 从零开始</h3><p>把死规矩变成日常</p></div>
+        <div class="tl"><div class="age">6 年</div><h3>双一流硕士</h3><p>2018 — NOW · 一天不断</p></div>
+        <div class="tl"><div class="age">现在</div><h3>千万级产线</h3><p>独立主导</p></div>
+      </div>
+      <div class="bottomline">“非淡泊无以明志，非宁静无以致远。” <b>—— 诸葛亮《诫子书》</b></div>
+    </div>
+    <div class="ft"><span>世界的真相 / 自己</span><span><b>07</b> / 12</span></div>
+  </section><section class="slide">
+    <div class="hd"><div class="brand"><img src="assets/logo-mark.svg" alt="心火"><div><b>正心工控 · 知途</b><span>ZHENGXIN INDUSTRIAL AUTOMATION / ZHITU ATLAS</span></div></div><div class="mark">世界的真相 / 求真</div></div>
+    <div class="content">
+      <div class="kicker">第五道真相 / 求真</div>
+      <h2>我唯一所知的，<em>就是我的无知。</em></h2>
+      <div class="lead">探寻真相：不断相信、不断怀疑、不断幻灭、不断摧毁、不断重建。</div>
+      <div class="verbs">
+        <span class="verb">相信</span><span class="arrow">→</span><span class="verb">怀疑</span><span class="arrow">→</span><span class="verb">幻灭</span><span class="arrow">→</span><span class="verb">摧毁</span><span class="arrow">→</span><span class="verb">重建</span>
+      </div>
+      <div class="bigquote">真相不会在乎我们是否看见——它就在那里。<br>以生涯尽人事，向巨轮语天命。</div>
+      <div class="bottomline"><b>真相不是让你绝望；是让你自己发光。</b></div>
+    </div>
+    <div class="ft"><span>世界的真相 / 求真</span><span><b>08</b> / 12</span></div>
+  </section><section class="slide">
+    <div class="hd"><div class="brand"><img src="assets/logo-mark.svg" alt="心火"><div><b>正心工控 · 知途</b><span>ZHENGXIN INDUSTRIAL AUTOMATION / ZHITU ATLAS</span></div></div><div class="mark">世界的真相 / 学习</div></div>
+    <div class="content">
+      <div class="kicker">第六道真相 / 学习</div>
+      <h2>自学，是学习的<em>第一性原理。</em></h2>
+      <div class="lead">没有人能替你学。老师只给三样——</div>
+      <div class="three tall">
+        <div class="card3"><div class="icon">⌖</div><h3>地图</h3><p>告诉你哪里有路，<b>不替你走</b>。</p></div>
+        <div class="card3"><div class="icon">↺</div><h3>反馈</h3><p>让你知道哪一步错了，<b>错在哪里</b>。</p></div>
+        <div class="card3"><div class="icon">⚑</div><h3>压力</h3><p>让你在真实世界里，<b>交付结果</b>。</p></div>
+      </div>
+      <div class="bottomline">AI 是副驾驶，不是司机。<b>方向盘，得你自己握。</b></div>
+    </div>
+    <div class="ft"><span>世界的真相 / 学习</span><span><b>09</b> / 12</span></div>
+  </section><section class="slide stepslide">
+    <div class="hd"><div class="brand"><img src="assets/logo-mark.svg" alt="心火"><div><b>正心工控 · 知途</b><span>ZHENGXIN INDUSTRIAL AUTOMATION / ZHITU ATLAS</span></div></div><div class="mark">世界的真相 / 方法</div></div>
+    <div class="content">
+      <div class="kicker">第七道真相 / 方法</div>
+      <h2>自学的操作系统：<em>问 → 查 → 做 → 讲 → 复盘</em></h2>
+      <div class="steps">
+        <div class="step"><div class="n">01 / ASK</div><h3>问</h3><p>目标导向。<br>先搜，再问；问对人，问对问题。</p></div>
+        <div class="step"><div class="n">02 / SEARCH</div><h3>查</h3><p>手册当字典。<br>关键词搜索，拿来主义。</p></div>
+        <div class="step"><div class="n">03 / DO</div><h3>做</h3><p>真机验证。<br>先动手，再下结论。</p></div>
+        <div class="step"><div class="n">04 / TEACH</div><h3>讲</h3><p>费曼式组会。<br>讲明白，才算真会。</p></div>
+        <div class="step"><div class="n">05 / REVIEW</div><h3>复盘</h3><p>故障库 + 每日复盘。<br>把一次经验变成资产。</p></div>
+      </div>
+      <div class="bottomline">先搜、再问、再试；<b>会搜、会问、会看手册。</b><br>人应该支配习惯，而决不能让习惯支配人。</div>
+    </div>
+    <div class="ft"><span>世界的真相 / 方法</span><span><b>10</b> / 12</span></div>
+  </section><section class="slide">
+    <div class="hd"><div class="brand"><img src="assets/logo-mark.svg" alt="心火"><div><b>正心工控 · 知途</b><span>ZHENGXIN INDUSTRIAL AUTOMATION / ZHITU ATLAS</span></div></div><div class="mark">世界的真相 / 师徒</div></div>
+    <div class="content">
+      <div class="kicker">第八道真相 / 师徒</div>
+      <h2>等你离开我，<em>你才能成为我。</em></h2>
+      <div class="compare">
+        <div class="cmp"><h3>我不能给你的</h3><ul>
+          <li>不是一直跟着我、递扳手，就能独当一面</li>
+          <li>不是几条梯形图指令</li>
+          <li>不是替你熬的夜、替你顶的压力</li>
+        </ul></div>
+        <div class="cmp know"><h3>你必须自己去</h3><ul>
+          <li>真实的设备上，面对图纸不全、客户催交期、信号干扰</li>
+          <li>熬那个找不到 BUG 的通宵</li>
+          <li>跟暴躁的甲方据理力争</li>
+        </ul></div>
+      </div>
+      <div class="bigquote">“师傅领进门，修行在个人。<br>等你离开我，你才能成为我。”</div>
+      <div class="bottomline">我教你的，从来不是指令，<b>而是学习的方法和生存的逻辑。</b></div>
+    </div>
+    <div class="ft"><span>世界的真相 / 师徒</span><span><b>00</b> / 17</span></div>
+  </section><section class="slide">
+    <div class="hd"><div class="brand"><img src="assets/logo-mark.svg" alt="心火"><div><b>正心工控 · 知途</b><span>ZHENGXIN INDUSTRIAL AUTOMATION / ZHITU ATLAS</span></div></div><div class="mark">世界的真相 / 终极拷问</div></div>
+    <div class="content">
+      <div class="kicker">第九道真相 / 终极拷问</div>
+      <h2>在你想报名之前，<em>先问问自己。</em></h2>
+      <div class="q4">
+        <div class="q"><div class="no">01</div><p>我真的想走这条路吗？</p></div>
+        <div class="q"><div class="no">02</div><p>我能接受从底层干起吗？</p></div>
+        <div class="q"><div class="no">03</div><p>我能接受慢吗？</p></div>
+        <div class="q"><div class="no">04</div><p>我准备怎么自学？</p></div>
+      </div>
+      <div class="bigquote">“世上只有一种真正的英雄主义，<br>就是在认清生活的真相后，依然热爱生活。”</div>
+      <div class="bottomline">看清这行的苦、底层的暗、自己的一无所有——<b>依然决定战栗着、兴奋着往前，那就开始吧。</b><br>我赌的是你的前途，请你拿出你的真诚。</div>
+    </div>
+    <div class="ft"><span>世界的真相 / 终极拷问</span><span><b>00</b> / 17</span></div>
+  </section><section class="slide end">
+    <div class="hd"><div class="brand"><img src="assets/logo-mark.svg" alt="心火"><div><b>正心工控 · 知途</b><span>ZHENGXIN INDUSTRIAL AUTOMATION / ZHITU ATLAS</span></div></div><div class="mark">终章 / 入行之前</div></div>
+    <div class="content">
+      <div class="kicker">终章 / 入行之前</div>
+      <h2>真相之后，<em>仍然出发。</em></h2>
+      <div class="lead">真正入行。<br>前方的星途大海，自己去探索、去征服。</div>
+      <div class="path"><b>序章 · 世界的真相</b><span>→</span><b>0–6 七站</b><span>→</span><b>星途大海</b></div>
+      <div class="bigquote">最终目标只有一个：<br>为实现无产阶级的共同富裕而奋斗。</div>
+      <div class="bottomline"><b>那我们就开始吧。</b>电气不速成，想清楚再入行；我的课，不骗你、不哄你、不画饼。</div>
+    </div>
+    <div class="ft"><span>正心工控 · 满工（满再正） / 2026.12</span><span><b>00</b> / 17</span></div>
+  </section>  
+  
+  
+  
+  
+  
+  
+  
+
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+</div></div>
+<div class="nav" role="group" aria-label="翻页">
+  <button type="button" id="prev" aria-label="上一页">‹</button>
+  <span class="count" id="count">01 / 12</span>
+  <span class="progress"><i id="bar"></i></span>
+  <button type="button" id="next" aria-label="下一页">›</button>
+</div>
+<a class="back" href="../A星图总览/index.html">← 返回星图</a>
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+const clean=new URLSearchParams(location.search).has('clean');
+if(clean) document.body.classList.add('clean');
+if(new URLSearchParams(location.search).has('embed')) document.body.classList.add('embed');
+
+/* 自动重编页脚页码 */
+slides.forEach((s,j)=>{
+  const ft=s.querySelector('.ft span:last-child');
+  if(ft) ft.innerHTML='<b>'+String(j+1).padStart(2,'0')+'</b> / '+String(slides.length).padStart(2,'0');
+});
+let cur=0;
+function show(i){
+  cur=Math.max(0,Math.min(slides.length-1,i));
+  slides.forEach((s,j)=>s.classList.toggle('on',j===cur));
+  document.getElementById('count').textContent=String(cur+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
+  document.getElementById('bar').style.width=((cur+1)/slides.length*100)+'%';
+  document.title=String(cur+1).padStart(2,'0')+' · 世界的真相 · 开学第一课';
+}
+document.getElementById('prev').addEventListener('click',()=>show(cur-1));
+document.getElementById('next').addEventListener('click',()=>show(cur+1));
+addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' ') {e.preventDefault();show(cur+1);}
+  if(e.key==='ArrowLeft'||e.key==='PageUp') {e.preventDefault();show(cur-1);}
+  if(e.key==='Home') show(0);
+  if(e.key==='End') show(slides.length-1);
+});
+function fit(){
+  if(clean){document.getElementById('stage').style.transform='none';return;}
+  const s=Math.min(innerWidth/1920, (innerHeight-70)/1080);
+  document.getElementById('stage').style.transform='scale('+s+')';
+}
+addEventListener('resize',fit);fit();
+const p=new URLSearchParams(location.search).get('p');
+show(p?parseInt(p,10)-1:0);
+</script>
+</body>
+</html>
