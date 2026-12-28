@@ -314,12 +314,12 @@
         '<div class="real-main">' +
           '<div class="real-bh" aria-hidden="true"><div class="bh-stage">' + BH_ART + '</div><div class="real-orbit"><i></i><i></i><i></i></div></div>' +
           '<div class="real-copy">' +
-            '<div class="real-eyebrow">序章之后 · 第六关之外</div>' +
+            '<div class="real-eyebrow">序章之后 · 第七关之外</div>' +
             '<h2>现实</h2>' +
             '<p class="real-lead">星途大海之后，没有标准答案。</p>' +
             '<p>黑洞不是终点，是未知的去向。<br>你学的每一课，最后都要回到现场、回到现实。</p>' +
             '<div class="real-q">你会去哪里？</div>' +
-            '<div class="real-btns"><button class="btn btn-gold" id="realBack" type="button">回到星图 <span class="arr">↗</span></button><button class="btn btn-ghost" id="realAgain" type="button">重新走一遍 00→06</button></div>' +
+            '<div class="real-btns"><button class="btn btn-gold" id="realBack" type="button">回到星图 <span class="arr">↗</span></button><button class="btn btn-ghost" id="realAgain" type="button">重新走一遍 00→07</button></div>' +
           '</div>' +
         '</div>' +
         '<div class="real-foot"><span>现实没有星图；但每一站都算数。</span><span>正心工控 · V6.1 · 入门第一课：人间火种</span></div>' +
@@ -409,7 +409,7 @@
   });
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && realOpen) closeReal(); });
 
-  /* 序章网页 PPT：嵌入总览（iframe），也保留独立单文件网页版；后续 0–6 网页 PPT 按同样方式接入 */
+  /* 序章网页 PPT：嵌入总览（iframe），也保留独立单文件网页版；后续 0–7 网页 PPT 按同样方式接入 */
   var PV_SRC = '../A序章-世界的真相/序章-世界的真相-网页版（V6.1.032）.html?embed=1';
   var pvEl = null;
   function ensurePV(){
