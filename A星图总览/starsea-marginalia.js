@@ -56,7 +56,7 @@
     '</g>' +
     '<g transform="translate(186 48)"><circle r="34" fill="url(#hbBhG)"/><ellipse rx="25" ry="7.5" transform="rotate(-20)" stroke="rgba(255,204,138,.85)" stroke-width="2"/><circle r="10.4" fill="#020202" stroke="rgba(255,228,184,.55)" stroke-width="1"/><circle r="8.8" stroke="rgba(255,228,184,.28)" stroke-width=".7"/></g>' +
     '<text x="186" y="15" text-anchor="middle" font-family="Consolas,monospace" font-size="6.6" letter-spacing="1.6" fill="#e8c17c">THE OUTSIDE</text>' +
-    '<text x="20" y="182" font-family="Consolas,monospace" font-size="7" letter-spacing="1.2" fill="#a78d63">7 STARS · 0–6 / 不编号</text>' +
+    '<text x="20" y="182" font-family="Consolas,monospace" font-size="7" letter-spacing="1.2" fill="#a78d63">8 STARS · 0–7 / 不编号</text>' +
     '</svg>' +
     '<button class="hb-outside" type="button" id="hbOutsideBtn" title="翻开现实终章"><span>✦ 不编号</span><b>THE OUTSIDE</b><span>太阳系之外</span></button>' +
     '</div>';
