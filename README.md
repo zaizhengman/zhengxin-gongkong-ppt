@@ -4,7 +4,10 @@
 
 ## 在线访问
 
-GitHub Pages 地址：`https://<github用户名>.github.io/<仓库名>/`
+**在线地址：https://zaizhengman.github.io/zhengxin-gongkong-ppt/**
+
+配套的「正心工控 · 电气自动化星海 学习站」（注册 / 测评 / 学习进度 / 管理后台，本地 V1）：
+https://github.com/zaizhengman/zhengxin-learning-station
 
 ## 怎么打开
 
@@ -27,6 +30,7 @@ GitHub Pages 地址：`https://<github用户名>.github.io/<仓库名>/`
 - 本版本为 2026-12-25 V6.1.032 课件内容；已回滚未采用的互动升级。
 - 开源学习版：欢迎个人学习与转发；版权归正心工控所有，未经授权请勿用于商业售卖或二次分发。
 - 学习咨询 / 共学营：微信 `m2230754951`（备注「开源课件」）。
+- 配套学习站代码（MIT）：https://github.com/zaizhengman/zhengxin-learning-station
 
 ## 本地预览
 
