@@ -212,7 +212,7 @@
   var mapField = document.getElementById('mapField');
   if(mapField && !mapField.querySelector('.c-sun')){
     var sun = document.createElement('a'); sun.className='c-sun';
-    sun.href='../A序章-世界的真相/序章-世界的真相-网页版（V6.1.032）.html';
+    sun.href='../A序章-世界的真相/序章-世界的真相-网页版（V6.1.033）.html';
     sun.setAttribute('aria-label','打开网页版第一课：世界的真相');
     sun.innerHTML='<div class="sun-orb" aria-hidden="true">' +
       '<span class="sun-halo"></span>' +
@@ -410,7 +410,7 @@
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && realOpen) closeReal(); });
 
   /* 序章网页 PPT：嵌入总览（iframe），也保留独立单文件网页版；后续 0–7 网页 PPT 按同样方式接入 */
-  var PV_SRC = '../A序章-世界的真相/序章-世界的真相-网页版（V6.1.032）.html?embed=1';
+  var PV_SRC = '../A序章-世界的真相/序章-世界的真相-网页版（V6.1.033）.html?embed=1';
   var pvEl = null;
   function ensurePV(){
     if(pvEl) return pvEl;

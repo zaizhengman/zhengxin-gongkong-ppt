@@ -1,6 +1,6 @@
 /* ============================================================
    星海手记 · Marginalia + 搜索暗号（闪烁 / 流星 / 爆炸）
-   2026-12-23 · V6.1.032 彩蛋层 · 独立文件，不改 027 逻辑/布局
+   2026-12-23 · V6.1.033 彩蛋层 · 独立文件，不改 027 逻辑/布局
    ============================================================ */
 (function () {
   'use strict';
@@ -91,7 +91,7 @@
       '<div class="hb-body"><div class="hb-book">' +
         '<div class="hb-side"><div class="hb-folio" id="hbFolio">01 / 07</div><div class="hb-art" id="hbArt">' + sunArt + outsideArt + phiArt + idArt + blankArt + byteArt + codeArt + '</div><div class="hb-side-foot">正心工控 · 星海手记</div></div>' +
         '<div class="hb-read">' +
-          '<div class="hb-page is-active" data-page="0"><div class="hb-eyebrow">01 · 日核 · THE STILL CORE</div><h3 class="hb-title">不动的底盘<small>CORE 00 · THE UNMOVING CORE</small></h3><p class="hb-lead"><b>星星会被吞走，日核不会。</b></p><blockquote class="hb-quote">它不参加漂流，<br>它负责让漂流有方向。</blockquote><p class="hb-small">世界再塌，日核不灭。<br>那是人对自我保持肯定的能力。</p><div class="hb-rule"></div><span class="hb-tag">日核不是 0 关 · 是出发之前</span><a class="hb-btn" href="../A序章-世界的真相/序章-世界的真相-网页版（V6.1.032）.html" id="hbPrefaceBtn">翻开序章 · 世界的真相 <span>↗</span></a></div>' +
+          '<div class="hb-page is-active" data-page="0"><div class="hb-eyebrow">01 · 日核 · THE STILL CORE</div><h3 class="hb-title">不动的底盘<small>CORE 00 · THE UNMOVING CORE</small></h3><p class="hb-lead"><b>星星会被吞走，日核不会。</b></p><blockquote class="hb-quote">它不参加漂流，<br>它负责让漂流有方向。</blockquote><p class="hb-small">世界再塌，日核不灭。<br>那是人对自我保持肯定的能力。</p><div class="hb-rule"></div><span class="hb-tag">日核不是 0 关 · 是出发之前</span><a class="hb-btn" href="../A序章-世界的真相/序章-世界的真相-网页版（V6.1.033）.html" id="hbPrefaceBtn">翻开序章 · 世界的真相 <span>↗</span></a></div>' +
           '<div class="hb-page" data-page="1"><div class="hb-eyebrow">02 · 边界 · THE OUTSIDE</div><h3 class="hb-title">太阳系之外<small>THE OUTSIDE · OUT OF THE SYSTEM</small></h3><blockquote class="hb-quote">它不属于太阳系，<br>也不是第 8 关。<br>它不是星图的句号，<br>而是现实的起点。</blockquote><p class="hb-small">边界之外，没有课，也没有答案；<br>只有你要去面对的现场。</p><div class="hb-stamp-row"><span class="hb-tag">8 颗星在轨道上 · 黑洞在边界外</span><span class="hb-tag">不编号 · 不计量</span></div><div class="hb-rule"></div><button class="hb-btn primary" id="hbOutsideBtn2" type="button">翻开现实 · 进入终章 <span>→</span></button></div>' +
           '<div class="hb-page" data-page="2"><div class="hb-eyebrow">03 · φ · GOLDEN SECTION</div><h3 class="hb-title">0.618 的秩序<small>φ = 1.6180339887…</small></h3><p class="hb-lead"><b>地球是太阳的 0.618；</b><br>黄金螺旋，也是 φ 展开的。</p><p class="hb-small">0.618 不是玄学，是比例感——<br>把问题放到对的位置上。</p><p class="hb-small" style="margin-top:8px"><b>星环赶路，也按 0.618 递归：</b><br>1 站 0.618s · 2 站 +0.309s · 3 站 +0.1545s…<br>越走越远，加时越来越少；起步慢，到站也慢。</p><div class="hb-rule"></div><span class="hb-tag">38.2% / 61.8% · 构图参考线</span><div><button class="hb-btn" id="hbGuideBtn" type="button">在星图上显示黄金线 <span class="hb-kbd">G</span></button></div></div>' +
           '<div class="hb-page" data-page="3"><div class="hb-eyebrow">04 · 身份 · LEARNER → PRACTITIONER</div><h3 class="hb-title">学习者 → 从业者<small>FROM LEARNER TO PRACTITIONER</small></h3><p class="hb-lead"><b>学习者记住答案；<br>从业者在现场找到问题。</b></p><p class="hb-small">把 0–7 八颗星都点亮，你不再需要被称作学习者。</p>' +
